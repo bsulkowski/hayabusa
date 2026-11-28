@@ -51,21 +51,7 @@ Heksy w pasie planetoid oznaczone są etykietami liczbowymi odpowiadającymi wyn
 
 Ten mechanizm pozwala szybko umieszczać planetoidy, zasoby lub zdarzenia losowo, ale z zachowaniem rozkładu odpowiadającego prawdziwemu pasowi.
 
-### Dryf (opcjonalnie)
-
-Plansza obraca się razem z jedną orbitą w pasie, a pozostałe części pasa krążą trochę szybciej lub wolniej. Gra, która potrzebuje dłużej śledzić pozycję konkretnych planetoid, może to oddać:
-
-- pierścień 4: 1 pole do przodu co 3 rundy,
-- pierścień 5: 1 pole do tyłu co 3 rundy,
-- pierścień 6: 1 pole do tyłu co rundę.
-
-„Do przodu” oznacza zgodnie z kierunkiem ruchu planet. Pojedyncze znane ciała można śledzić osobno: Ceres leży na wewnętrznym skraju pierścienia 6 i przesuwa się o 2 pola do tyłu co 3 rundy.
-
-Gra może też dryf pominąć – szczegóły w [model_pl.md](model_pl.md#dryf-w-grze--opcjonalnie).
-
 ## Układ odniesienia – jak działa ruch na planszy
-
-To najważniejsza i najbardziej oryginalna cecha planszy.
 
 Plansza **nie jest nieruchoma** – obraca się wokół Słońca. Dzięki temu obiekty w pasie planetoid stoją na planszy praktycznie nieruchomo, a planety bliżej Słońca – które w rzeczywistości krążą szybciej – poruszają się po planszy wyraźnie w jednym kierunku co rundę.
 
@@ -83,6 +69,18 @@ Jedna runda gry odpowiada ok. 87 dniom (nieco mniej niż ćwierć roku). Co rund
 Ruch kątowy jest różny dla każdej orbity, bo pierścienie mają różny obwód. Ziemia przesuwa się o 2 pola na 12-polowym pierścieniu, co odpowiada 60° – czyli ⅙ pełnego obiegu na rundę. Mars przesuwa się o 1 pole na 18-polowym pierścieniu, czyli o zaledwie 20°.
 
 Ruch odbywa się w tym samym kierunku dla wszystkich (zgodnie z rzeczywistym kierunkiem obiegu wokół Słońca). Merkury i Wenus nie są śledzone jako aktywne lokacje w grze.
+
+### Dryf (opcjonalnie)
+
+Plansza obraca się razem z jedną orbitą w pasie, a pozostałe części pasa krążą trochę szybciej lub wolniej. Gra, która potrzebuje dłużej śledzić pozycję konkretnych planetoid, może to oddać:
+
+- pierścień 4: 1 pole do przodu co 3 rundy,
+- pierścień 5: 1 pole do tyłu co 3 rundy,
+- pierścień 6: 1 pole do tyłu co rundę.
+
+„Do przodu” oznacza zgodnie z kierunkiem ruchu planet. Pojedyncze znane ciała można śledzić osobno: Ceres leży na wewnętrznym skraju pierścienia 6 i przesuwa się o 2 pola do tyłu co 3 rundy.
+
+Gra może też dryf pominąć – szczegóły w [model_pl.md](model_pl.md#dryf-w-grze--opcjonalnie).
 
 ## Ruch statków
 

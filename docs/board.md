@@ -51,21 +51,7 @@ Hexes in the asteroid belt are labelled with numbers that correspond to a roll o
 
 This makes it quick to place asteroids, resources or events at random, while keeping a distribution that matches the real belt.
 
-### Drift (optional)
-
-The board rotates together with one orbit in the belt; the rest of the belt circles the Sun slightly faster or slower. A game that needs to track the position of particular asteroids for longer can represent this:
-
-- ring 4: 1 hex forward every 3 rounds,
-- ring 5: 1 hex backward every 3 rounds,
-- ring 6: 1 hex backward every round.
-
-"Forward" means in the direction in which the planets move. Individual known bodies can be tracked separately: Ceres lies on the inner edge of ring 6 and moves 2 hexes backward every 3 rounds.
-
-A game can also ignore drift – details in [model.md](model.md#drift-in-play--optional).
-
 ## Frame of reference – how movement works on the board
-
-This is the most important and most original feature of the board.
 
 The board **is not stationary** – it rotates around the Sun. Thanks to this, objects in the asteroid belt stay practically still on the board, while the planets closer to the Sun – which really do orbit faster – visibly move around the board in one direction every round.
 
@@ -83,6 +69,18 @@ One game round corresponds to about 87 days (a little less than a quarter of a y
 The angular movement differs from orbit to orbit because the rings have different circumferences. The Earth moves 2 hexes along a 12-hex ring, which is 60° – one sixth of a full orbit per round. Mars moves 1 hex along an 18-hex ring, which is only 20°.
 
 Everything moves in the same direction (the real direction of motion around the Sun). Mercury and Venus are not tracked as active locations in the game.
+
+### Drift (optional)
+
+The board rotates together with one orbit in the belt; the rest of the belt circles the Sun slightly faster or slower. A game that needs to track the position of particular asteroids for longer can represent this:
+
+- ring 4: 1 hex forward every 3 rounds,
+- ring 5: 1 hex backward every 3 rounds,
+- ring 6: 1 hex backward every round.
+
+"Forward" means in the direction in which the planets move. Individual known bodies can be tracked separately: Ceres lies on the inner edge of ring 6 and moves 2 hexes backward every 3 rounds.
+
+A game can also ignore drift – details in [model.md](model.md#drift-in-play--optional).
 
 ## Ship movement
 
