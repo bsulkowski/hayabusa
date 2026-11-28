@@ -65,6 +65,7 @@ Mimo uproszczeń model przekazuje rzeczy, których popularne wizualizacje Układ
 - Pas planetoid jest szeroki, nie cienki.
 - Układ inercjalny to nie jedyna możliwość opisu ruchu – wybór układu odniesienia ma konsekwencje.
 - W kosmosie płaci się za zmianę prędkości, a nie za przebytą drogę.
+- Planety i planetoidy różnią się wielkością bardziej, niż się wydaje – Ziemia, Mars, Ceres i Westa są obok siatki na prawdziwych zdjęciach, w jednej [skali](model_pl.md#skale-na-wydruku).
 
 Gracz bez wiedzy astronomicznej spotka model spójny i intuicyjny. Gracz z tą wiedzą rozpozna, że mechanika jest prawdziwa – tylko zaokrąglona do liczb, z którymi da się grać.
 

@@ -65,6 +65,7 @@ Despite the simplifications, the model conveys things that popular visualisation
 - The asteroid belt is wide, not thin.
 - An inertial frame is not the only way to describe motion – the choice of a frame of reference has consequences.
 - In space you pay for changing velocity, not for the distance travelled.
+- Planets and asteroids differ in size more than one might think – the Earth, Mars, Ceres and Vesta are shown beside the grid from real photographs, at one [scale](model.md#scales-of-the-printed-board).
 
 A player without astronomical knowledge will find the model consistent and intuitive. A player with that knowledge will recognise that the mechanic is real – just rounded to numbers you can play with.
 
