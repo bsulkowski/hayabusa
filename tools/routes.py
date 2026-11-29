@@ -215,6 +215,7 @@ def cheapest_in_belt(start, goal, rounds, max_fuel):
 
 # --- figures -----------------------------------------------------------------
 ROUTE, EARTH_MARK = "#d00030", "#0060c0"
+FLAME, FLAME_CORE, FLAME_EDGE = "#ff8000", "#ffe040", "#c04000"
 
 
 def xy(h):
@@ -222,9 +223,29 @@ def xy(h):
     return SUN[0] + x, SUN[1] + y
 
 
+def flame(at, change):
+    """Exhaust of a velocity change: a flame from the ship, against the change."""
+    dx, dy = centre(change)
+    d = math.hypot(dx, dy)
+    ux, uy = -dx / d, -dy / d            # exhaust direction
+    nx, ny = -uy, ux
+    x, y = at
+    tip = (x + ux * 9.5, y + uy * 9.5)
+    def shape(length, width):
+        t = (x + ux * length, y + uy * length)
+        return (f"M{fmt(x + nx * width)},{fmt(y + ny * width)} "
+                f"Q{fmt(x + ux * length * 0.55 + nx * width * 1.1)},{fmt(y + uy * length * 0.55 + ny * width * 1.1)} "
+                f"{fmt(t[0])},{fmt(t[1])} "
+                f"Q{fmt(x + ux * length * 0.55 - nx * width * 1.1)},{fmt(y + uy * length * 0.55 - ny * width * 1.1)} "
+                f"{fmt(x - nx * width)},{fmt(y - ny * width)} Z")
+    return (f'<path d="{shape(9.5, 2.2)}" fill="{FLAME}" stroke="{FLAME_EDGE}" stroke-width="0.3"/>'
+            f'<path d="{shape(6.2, 1.1)}" fill="{FLAME_CORE}"/>')
+
+
 def figure(route, lang):
     """Route on the light board: dashed - carried along by the ring, arrow - own move,
-    numbered circle - the ship at the end of each round, blue - the Earth in each round."""
+    flame - a velocity change (the exhaust points against it), numbered circle - the ship
+    at the end of each round, blue - the Earth in each round."""
     pts, el = [], []
     marker = (f'<marker id="arrow" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="3.5" markerHeight="3.5" '
               f'orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="{ROUTE}"/></marker>')
@@ -250,6 +271,10 @@ def figure(route, lang):
                       f'stroke-width="1.3" fill="none" marker-end="url(#arrow)"/>')
         pts += [a, b]
         prev = pos
+    for begin, before, pos, after, _, _ in route.log:   # engine burns: the exhaust points away
+        for at, change in ((begin, before), (pos, after)):
+            if change:
+                el.append(flame(xy(at), DIRS[change]))
     if route.earth:     # leaving the Earth only its position at the start matters
         for i, h in enumerate(route.earth[:1] if route.docked else route.earth, 1):
             e = xy(h)

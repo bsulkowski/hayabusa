@@ -143,7 +143,7 @@ A freighter's tank holds around 20 units. The flight line on the board is a sche
 
 ### Example routes
 
-Example routes in the reference model, checked and drawn by [a script](../tools/README.md). In the figures the dashed line is the orbital movement, the arrow the ship's own movement, the red circle the ship at the end of each round and the blue one the Earth in successive rounds. The corners of ring 2 fall on the odd hours of a clock face, so the Earth's position is given as an hour. Belt hexes are named as in random placement: 11/5 is sector 11, hex 5. Braking is a velocity change of 1 against the direction of motion.
+Example routes in the reference model, checked and drawn by [a script](../tools/README.md). In the figures the dashed line is the orbital movement, the arrow the ship's own movement, the flame a velocity change (exhaust from the nozzles, against the change), the red circle the ship at the end of each round and the blue one the Earth in successive rounds. The corners of ring 2 fall on the odd hours of a clock face, so the Earth's position is given as an hour. Belt hexes are named as in random placement: 11/5 is sector 11, hex 5. Braking is a velocity change of 1 against the direction of motion.
 
 #### From the Earth to the belt
 

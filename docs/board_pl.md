@@ -143,7 +143,7 @@ Zbiornik frachtowca mieści rzędu 20 jednostek. Linia lotu na planszy to schema
 
 ### Przykładowe trasy
 
-Przykładowe trasy w modelu referencyjnym, sprawdzone i narysowane [skryptem](../tools/README_pl.md). Na rysunkach linia przerywana to ruch po orbicie, strzałka – ruch własny, czerwone kółko – statek na koniec rundy, a niebieskie – Ziemia w kolejnych rundach. Narożniki pierścienia 2 wypadają na nieparzystych godzinach tarczy zegara, więc położenie Ziemi podaje się jako godzinę. Pola pasa nazywa się jak przy losowaniu: 11/5 to sektor 11, pole 5. Hamowanie to zmiana prędkości o 1 przeciwnie do ruchu.
+Przykładowe trasy w modelu referencyjnym, sprawdzone i narysowane [skryptem](../tools/README_pl.md). Na rysunkach linia przerywana to ruch po orbicie, strzałka – ruch własny, płomień – zmiana prędkości (wylot z dysz, przeciwnie do zmiany), czerwone kółko – statek na koniec rundy, a niebieskie – Ziemia w kolejnych rundach. Narożniki pierścienia 2 wypadają na nieparzystych godzinach tarczy zegara, więc położenie Ziemi podaje się jako godzinę. Pola pasa nazywa się jak przy losowaniu: 11/5 to sektor 11, pole 5. Hamowanie to zmiana prędkości o 1 przeciwnie do ruchu.
 
 #### Z Ziemi do pasa
 
