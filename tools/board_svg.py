@@ -50,11 +50,11 @@ URL = {"en": "https://bsulkowski.pl/hayabusa", "pl": "https://bsulkowski.pl/pl/h
 TEXT = {   # noqa: E501
     "en": dict(title="Hayabusa", subtitle=["a game board of the", "inner Solar System"],
                mars="Mars", earth="Earth", venus="Venus", mercury="Mercury", ceres="Ceres", vesta="Vesta",
-               belt="asteroid belt", d12="d12", d8="d8", credits="images: NASA", hex_size="0.5 AU",
+               belt="asteroid belt", credits="images: NASA", hex_size="0.5 AU",
                version=f"board v{VERSION}", sheet="sheet"),
     "pl": dict(title="Hayabusa", subtitle=["plansza do gier", "w wewnętrznym", "Układzie Słonecznym"],
                mars="Mars", earth="Ziemia", venus="Wenus", mercury="Merkury", ceres="Ceres", vesta="Westa",
-               belt="pas planetoid", d12="k12", d8="k8", credits="zdjęcia: NASA", hex_size="0,5 j.a.",
+               belt="pas planetoid", credits="zdjęcia: NASA", hex_size="0,5 j.a.",
                version=f"plansza v{VERSION}", sheet="arkusz"),
 }
 
@@ -71,11 +71,11 @@ THEMES = {
     "dark": dict(rings={0: "#6060ff", 1: "#3030ff", 2: "#0000ff", 3: "#000080"},
                  belt=("#000040", "#000000"), line=("#a0a0ff", 0.35),
                  ring_text={1: "#c0c0ff", 2: "#ffffff", 3: "#b8b8ff"}, belt_text="#8080ff",
-                 accent=ORANGE, sun_stroke=None, planet_veil=0, page="#ffffff", ink=NAVY),
+                 accent=ORANGE, die_ink=NAVY, sun_stroke=None, planet_veil=0, page="#ffffff", ink=NAVY),
     "light": dict(rings={0: "#ffffff", 1: "#f0f0ff", 2: "#e0e0ff", 3: "#d0d0ff"},
                   belt=("#c0c0ff", "#b0b0ff"), line=(NAVY, 0.35),
                   ring_text={1: "#6868d0", 2: "#2828b0", 3: "#2020a0"}, belt_text="#4020a0",
-                  accent="#a03800", sun_stroke=ORANGE, planet_veil=0.4, page="#ffffff", ink=NAVY),
+                  accent="#a03800", die_ink="#ffffff", sun_stroke=ORANGE, planet_veil=0.4, page="#ffffff", ink=NAVY),
 }
 # the dark board on a black page: everything around the board is space too
 THEMES["black"] = dict(THEMES["dark"], page="#000000", ink="#e0e0ff")
@@ -134,6 +134,46 @@ def dimension(x0, x1, y, label, ink):
     """Dimension line from x0 to x1 with end ticks, its label below."""
     return (f'<path d="M{fmt(x0)},{fmt(y)} H{fmt(x1)} M{fmt(x0)},{fmt(y - 1.2)} v2.4 M{fmt(x1)},{fmt(y - 1.2)} v2.4" '
             f'fill="none" stroke="{ink}" stroke-width="0.3"/>' + text((x0 + x1) / 2, y + 4.4, label, 3.2, ink))
+
+
+def shade(colour, k):
+    """colour darkened (k < 1) or lightened towards white (k > 1)."""
+    c = [int(colour[i:i + 2], 16) for i in (1, 3, 5)]
+    c = [v * k if k <= 1 else v + (255 - v) * (k - 1) for v in c]
+    return "#" + "".join(f"{round(min(255, max(0, v))):02x}" for v in c)
+
+
+def die(cx, cy, r, faces, number, colour, ink):
+    """A die seen face-on, the face with the number towards the viewer, in the colour of
+    the dice labels. faces 12: a dodecahedron (pentagon in a decagon outline),
+    faces 8: an octahedron (triangle in a hexagon outline). r: outline radius."""
+    def pt(radius, deg):
+        a = math.radians(deg - 90)
+        return cx + radius * math.cos(a), cy + radius * math.sin(a)
+
+    def poly(points, fill):
+        return (f'<polygon points="{" ".join(f"{fmt(x)},{fmt(y)}" for x, y in points)}" fill="{fill}" '
+                f'stroke="{shade(colour, 0.45)}" stroke-width="{fmt(r * 0.06)}" stroke-linejoin="round"/>')
+
+    out = []
+    if faces == 12:
+        rf = r / ((1 + math.sqrt(5)) / 2)          # front face; the outline is golden-ratio larger
+        front = [pt(rf, 72 * k) for k in range(5)]
+        for k in range(5):                         # the five faces around the front one
+            out.append(poly([front[k], pt(r, 72 * k), pt(r, 72 * k + 36), pt(r, 72 * k + 72), front[(k + 1) % 5]],
+                            shade(colour, 0.72 if k in (1, 2) else 0.86)))
+        out.append(poly(front, colour))
+        size, dy = rf * 0.95, rf * 0.08
+    else:
+        front = [pt(r, 120 * k) for k in range(3)]
+        for k in range(3):                         # the three faces around the front one
+            out.append(poly([front[k], pt(r, 120 * k + 60), front[(k + 1) % 3]],
+                            shade(colour, 0.72 if k == 1 else 0.86)))
+        out.append(poly(front, colour))
+        size, dy = r * 0.62, r * 0.12
+    out.append(f'<text x="{fmt(cx)}" y="{fmt(cy + dy)}" font-family="{ORBITRON}" font-size="{fmt(size)}" '
+               f'font-weight="bold" fill="{ink}" text-anchor="middle" dominant-baseline="central">{number}</text>')
+    return "".join(out)
 
 
 def hex_corner(cx, cy, i, s=S):
@@ -344,8 +384,8 @@ def board_art(lang, theme, fmt_name="a2"):
     lx, ly = at(-117, -27)
     el.append(f'<polygon points="{hex_points(lx, ly, 10)}" fill="{th["belt"][0]}" '
               f'stroke="{th["line"][0]}" stroke-opacity="{th["line"][1]}" stroke-width="0.5"/>')
-    el.append(text(lx, ly - 1, t["d12"], 6.2, th["accent"], ORBITRON))
-    el.append(text(lx, ly + 5, t["d8"], 3.0, th["accent"], ORBITRON))
+    el.append(die(lx, ly - 1.8, 4.3, 12, "12", th["accent"], th["die_ink"]))    # where the sector number is
+    el.append(die(lx, ly + 5.7, 2.7, 8, "8", th["accent"], th["die_ink"]))      # where the hex number is
     ax, hx = lx + R3 * 10 / 2 + 1.5, lx + R3 * 10 / 2 + 8.5      # arrow towards the board
     el.append(f'<path d="M{fmt(ax)},{fmt(ly)} H{fmt(hx)} M{fmt(hx - 2.6)},{fmt(ly - 2.4)} L{fmt(hx)},{fmt(ly)} '
               f'L{fmt(hx - 2.6)},{fmt(ly + 2.4)}" fill="none" stroke="{th["accent"]}" stroke-width="1.2" '
