@@ -130,15 +130,21 @@ Najtańsza zaplanowana trasa w tempie gry – ze startem i końcem na orbicie, p
 | przeskok o 1 pole przy Ziemi lub Marsie | 20–26 km/s | 2 |
 | trasy z prędkością 2 | 40–48 km/s | 4 |
 
-Model trafia z dokładnością ok. ±25% w całej planszy: koszt nie zależy od długości trasy ani od miejsca, tylko od rozpędzenia i hamowania – dokładnie tak, jak w modelu.
+Na takich trasach, trwających 1–3 rundy, model trafia z dokładnością ok. ±25% w całej planszy: koszt nie zależy od długości trasy ani od miejsca, tylko od rozpędzenia i hamowania – dokładnie tak, jak w modelu.
 
-Na dłuższych trasach przez planszę rozrzut jest większy, w obie strony, i w dużej mierze wynika z kanciastości siatki: siatka heksów faworyzuje niektóre kierunki, więc do jednego pola wystarczy rozpędzenie i hamowanie, a do pola tuż obok potrzeba więcej zmian prędkości. Przykład to lot na drugą stronę pasa, z pola 11/3 (patrz [przykładowe trasy](board_pl.md#przykładowe-trasy)):
+Na dłuższych trasach i przy szybkich lotach w stronę Słońca rozrzut jest większy, w obie strony, choć częściej gra każe płacić więcej. W dużej mierze wynika to z kanciastości siatki: siatka heksów faworyzuje niektóre kierunki, więc do jednego pola wystarczy rozpędzenie i hamowanie, a do pola tuż obok potrzeba więcej zmian prędkości. [Przykładowe trasy](board_pl.md#przykładowe-trasy) z opisu planszy, w jednostkach paliwa:
 
 | Trasa | Rundy | W grze | Naprawdę |
 |-------|-------|--------|----------|
-| na pole 5/3, przez środek | 5 | 4 | 2,5 |
-| na pole 4/5, tuż obok | 7 | 2 | 4,5 |
-| na pole 5/3, wzdłuż pasa | 14 | 4 | 1,3 |
+| z Ziemi na pole 11/3 | 3 | 2 | 1,8 |
+| z pola 11/3 na Ziemię, Ziemia na godzinie 2 | 3 | 2 | 1,8 |
+| z pola 11/3 na Ziemię, naprzeciw, Ziemia na godzinie 8 | 5 | 3 | 3,0 |
+| z pola 11/3 na Ziemię, szybko, Ziemia na godzinie 12 | 3 | 4 | 2,1 |
+| z pola 11/3 na pole 5/3, przez środek | 5 | 4 | 2,5 |
+| z pola 11/3 na pole 4/5, tuż obok 5/3 | 7 | 2 | 4,5 |
+| z pola 11/3 na pole 5/3, wzdłuż pasa | 14 | 4 | 1,3 |
+
+To kompromis między modelowaniem pojedynczego lotu a elastycznością: trasa złożona z prostych odcinków pozwala w każdej turze zmienić kurs albo cel. Przy trasach ważniejsza od wierności liczb jest wierność sytuacji i decyzji z prawdziwego świata – lecieć teraz czy czekać na okno, dopłacić, żeby zdążyć, celować tam, gdzie cel będzie – i te gra oddaje.
 
 Prawdziwy statek nie leci jednak po prostej, tylko po łuku. **Linia lotu na planszy to schemat zaplanowanej trasy**: początek, koniec, czas i koszt są prawdziwe, położenie w trakcie lotu – umowne. Ma to znaczenie tylko wtedy, gdy gra pozwala coś robić ze statkiem w locie (na przykład go przechwycić). Zmiana planu w trakcie lotu też jest liczona tymi samymi zasadami – to uczciwe przybliżenie.
 

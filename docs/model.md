@@ -130,15 +130,21 @@ The cheapest planned route at game pace – starting and ending in orbit, along 
 | 1-hex hop near the Earth or Mars | 20–26 km/s | 2 |
 | routes at speed 2 | 40–48 km/s | 4 |
 
-The model is accurate to about ±25% across the whole board: the cost depends neither on the length of the route nor on the location, only on acceleration and braking – exactly as in the model.
+On such routes, lasting 1–3 rounds, the model is accurate to about ±25% across the whole board: the cost depends neither on the length of the route nor on the location, only on acceleration and braking – exactly as in the model.
 
-On longer routes across the board the spread is larger, both ways, and comes largely from the angularity of the grid: a hex grid favours some directions, so one hex can be reached with one acceleration and one braking, while the hex right next to it needs more velocity changes. An example is a flight to the far side of the belt from hex 11/3 (see [example routes](board.md#example-routes)):
+On longer routes and on fast flights towards the Sun the spread is larger, both ways, though more often the game charges more. It comes largely from the angularity of the grid: a hex grid favours some directions, so one hex can be reached with one acceleration and one braking, while the hex right next to it needs more velocity changes. The [example routes](board.md#example-routes) of the board description, in units of fuel:
 
 | Route | Rounds | In the game | In reality |
 |-------|--------|-------------|------------|
-| to hex 5/3, across the inner system | 5 | 4 | 2.5 |
-| to hex 4/5, right next to it | 7 | 2 | 4.5 |
-| to hex 5/3, along the belt | 14 | 4 | 1.3 |
+| from the Earth to hex 11/3 | 3 | 2 | 1.8 |
+| from hex 11/3 to the Earth, Earth at 2 o'clock | 3 | 2 | 1.8 |
+| from hex 11/3 to the Earth, meeting it, Earth at 8 o'clock | 5 | 3 | 3.0 |
+| from hex 11/3 to the Earth, fast, Earth at 12 o'clock | 3 | 4 | 2.1 |
+| from hex 11/3 to hex 5/3, across the inner system | 5 | 4 | 2.5 |
+| from hex 11/3 to hex 4/5, right next to 5/3 | 7 | 2 | 4.5 |
+| from hex 11/3 to hex 5/3, along the belt | 14 | 4 | 1.3 |
+
+This is a compromise between modelling a single flight and flexibility: a route made of straight segments lets the ship change its course or target in any turn. For routes, faithfulness to the situations and decisions of the real world matters more than faithfulness of the numbers – fly now or wait for the window, pay more to be in time, aim where the target will be – and those the game conveys.
 
 A real ship, however, doesn't fly in a straight line but along an arc. **The flight line on the board is a schematic of a planned route**: start, end, time and cost are real; the position during flight is nominal. This matters only if a game lets players do something with a ship in flight (for example intercept it). A change of plan mid-flight is also counted by the same rules – a fair approximation.
 

@@ -45,13 +45,18 @@ cases = [
 for label, dv, model in cases:
     print(f"{label:36s} {dv / 1e3:5.1f} km/s = {dv / U:4.1f} units  (model: {model})")
 
-# Longer routes across the board: from hex 11/3 to the far side of the belt (example
-# routes in docs/board.md, computed by routes.py). Both hexes are on ring 5; the angle is
-# measured on the board, which turns with the reference orbit.
-print("\nFar side of the belt from hex 11/3 (game cost from routes.py):")
-for label, angle, rounds, game in [("to hex 5/3, across the inner system", 180.0, 5, 4),
-                                   ("to hex 4/5, next to it", 190.9, 7, 2),
-                                   ("to hex 5/3, along the belt", 180.0, 14, 4)]:
-    sweep = math.radians(angle) + mean_motion(A_REF) * rounds * ROUND
-    dv = transfer_dv(2.5, 2.5, sweep, rounds * ROUND)
-    print(f"{label:36s} {rounds:2d} rounds {dv / 1e3:5.1f} km/s = {dv / U:4.1f} units  (game: {game})")
+# Example routes of docs/board.md (game cost computed by routes.py). The board turns with
+# the reference orbit; positions are hours on a clock face, measured on the board
+# (ring 5 = 2.5 AU, the Earth 1 AU).
+print("\nExample routes (game cost from routes.py):")
+for label, a1, a2, start, end, rounds, game in [
+        ("Earth -> belt 11/3", 1.0, 2.5, 12, 11, 3, 2),
+        ("belt 11/3 -> Earth at 2 h", 2.5, 1.0, 11, 10, 3, 2),
+        ("belt 11/3 -> Earth at 8 h, meeting it", 2.5, 1.0, 11, 12, 5, 3),
+        ("belt 11/3 -> Earth at 12 h, fast", 2.5, 1.0, 11, 8, 3, 4),
+        ("belt 11/3 -> 5/3, across the inner system", 2.5, 2.5, 11, 5, 5, 4),
+        ("belt 11/3 -> 4/5, next to 5/3", 2.5, 2.5, 11, 4.637, 7, 2),
+        ("belt 11/3 -> 5/3, along the belt", 2.5, 2.5, 11, 5, 14, 4)]:
+    sweep = math.radians((start - end) * 30) + mean_motion(A_REF) * rounds * ROUND
+    dv = transfer_dv(a1, a2, sweep, rounds * ROUND)
+    print(f"{label:42s} {rounds:2d} rounds {dv / 1e3:5.1f} km/s = {dv / U:4.1f} units  (game: {game})")
