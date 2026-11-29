@@ -139,6 +139,77 @@ A freighter's tank holds around 20 units. The flight line on the board is a sche
   - Ceres and Vesta need a lander – a local one or the freighter's own, carried on board (at the cost of range or cargo),
   - on small asteroids, up to a few km across, the freighter lands directly.
 
+### Example routes
+
+Four routes in the reference model, checked and drawn by [a script](../tools/README.md). In the figures the dashed line is the orbital movement, the arrow the ship's own movement, the red circle the ship at the end of each round and the blue one the Earth in successive rounds. The hexes of ring 2 fall exactly on the hours of a clock face, so the Earth's position is given as an hour. Belt hexes are named as in random placement: 11/3 is sector 11, hex 3. Braking is a velocity change of 1 against the direction of motion.
+
+#### From the Earth to the belt
+
+The ship is on the Earth's station space, and this round the Earth is at 12 o'clock. Target: hex 11/3.
+
+![Route from the Earth to hex 11/3](images/route-earth-belt.png)
+
+| Round | Start of the turn | Before moving | Move | After moving | Fuel |
+|-------|-------------------|---------------|------|--------------|------|
+| 1 | back to the Earth's hex | +1 away from the Sun | to ring 3 | – | 1 |
+| 2 | orbital movement by 1 hex | – | to hex 11/2 | – | 1 |
+| 3 | – | – | to hex 11/3 | braking, the ship is docked | 2 |
+
+One velocity change at the start and one at the end: 3 rounds, 2 units of fuel. With the Earth at 2 o'clock the same flight in the same time costs 4, and with the Earth anywhere else it takes longer. The favourable position comes round every 6 rounds.
+
+#### From the belt to the Earth
+
+The ship is on hex 11/3, and this round the Earth is at 2 o'clock – three hours behind it, and catching up.
+
+![Route from hex 11/3 to the Earth](images/route-belt-earth.png)
+
+| Round | Start of the turn | Before moving | Move | After moving | Fuel |
+|-------|-------------------|---------------|------|--------------|------|
+| 1 | – | +1 towards the Sun | to hex 11/2 | – | 1 |
+| 2 | – | – | to ring 3 | – | 1 |
+| 3 | orbital movement by 1 hex | – | to ring 2, 10 o'clock – the Earth's hex | braking, the ship is docked | 2 |
+
+When the Earth is elsewhere, the ship has to wait in the belt or pay more fuel. Number of rounds including waiting:
+
+| Earth at the start | For 2 units | Fastest, up to 4 units |
+|--------------------|-------------|------------------------|
+| 2 o'clock | 3 | 3 |
+| 4 o'clock | 4 | 4 |
+| 6 o'clock | 5 | 4 |
+| 8 o'clock | 6 | 5 |
+| 10 o'clock | 7 | 6 |
+| 12 o'clock | 8 | 3 |
+
+#### Within the belt, to a neighbouring sector
+
+From hex 11/3 to hex 9/3. The belt stands still on the board, so this is ordinary vector movement.
+
+![Route from hex 11/3 to hex 9/3](images/route-belt-near.png)
+
+| Round | Before moving | Move | After moving | Fuel |
+|-------|---------------|------|--------------|------|
+| 1 | +1 along the belt, towards sector 10 | to hex 10/5 | – | 1 |
+| 2–4 | – | to hexes 10/4, 10/3, 9/5 | – | 1 |
+| 5 | – | to hex 9/3 | braking, the ship is docked | 2 |
+
+5 rounds, 2 units of fuel.
+
+#### To the far side of the belt
+
+From hex 11/3 to hex 5/3, on the other side of the Sun. The ship drops to the Earth's ring, which goes round the Sun faster, and lets itself be carried.
+
+![Route from hex 11/3 to hex 5/3](images/route-belt-far.png)
+
+| Round | Start of the turn | Before moving | Move | After moving | Fuel |
+|-------|-------------------|---------------|------|--------------|------|
+| 1 | – | +1 towards the Sun | to hex 11/2 | – | 1 |
+| 2 | – | +1 the same way, speed 2 | to ring 2, 11 o'clock | – | 2 |
+| 3 | orbital movement by 2 hexes, to 9 o'clock | – | to ring 2, 7 o'clock | – | 2 |
+| 4 | orbital movement by 2 hexes, to 5 o'clock | – | to hex 5/2 | – | 2 |
+| 5 | – | braking | to hex 5/3 | braking, the ship is docked | 4 |
+
+5 rounds, 4 units of fuel. The ship's own velocity points the same way on the board for the whole route – the turn comes from the orbital movement. Without leaving the belt, the same route takes 14 rounds with 4 units of fuel, 10 with 6 and 8 with 8.
+
 ### Simplified model
 
 Games that don't want to track ship velocities can charge for every hex of powered movement:

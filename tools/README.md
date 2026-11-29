@@ -43,6 +43,16 @@ Photos of the Earth, Mars, Ceres and Vesta are read from `board/images/` (`earth
 
 Without `rsvg-convert` the script writes the SVG files only (`--svg-only` does the same on purpose).
 
+## Example routes
+
+`routes.py` plays the [example routes](../docs/board.md#example-routes) of the board description round by round, by the rules of the board, and checks that none of them breaks a rule. It prints them, compares them with the alternatives (waiting for a window, a faster flight for more fuel, a flight without leaving the belt) and draws the figures in `docs/images/`. It needs the same as the board generator:
+
+```
+cd tools
+python routes.py            # check, printout and figures
+python routes.py --no-draw  # without figures
+```
+
 ## Licence
 
 The code in this folder is available under the [MIT](LICENSE) licence.

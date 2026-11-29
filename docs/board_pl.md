@@ -139,6 +139,77 @@ Zbiornik frachtowca mieści rzędu 20 jednostek. Linia lotu na planszy to schema
   - na Ceres i Westę potrzebny jest lądownik – miejscowy albo własny, na wyposażeniu frachtowca (kosztem zasięgu lub ładunku),
   - na małych planetoidach, o średnicy do kilku km, frachtowiec ląduje bezpośrednio.
 
+### Przykładowe trasy
+
+Cztery trasy w modelu referencyjnym, sprawdzone i narysowane [skryptem](../tools/README_pl.md). Na rysunkach linia przerywana to ruch po orbicie, strzałka – ruch własny, czerwone kółko – statek na koniec rundy, a niebieskie – Ziemia w kolejnych rundach. Pola pierścienia 2 wypadają dokładnie na godzinach tarczy zegara, więc położenie Ziemi podaje się jako godzinę. Pola pasa nazywa się jak przy losowaniu: 11/3 to sektor 11, pole 3. Hamowanie to zmiana prędkości o 1 przeciwnie do ruchu.
+
+#### Z Ziemi do pasa
+
+Statek stoi na polu stacji Ziemi, a Ziemia jest w tej rundzie na godzinie 12. Cel: pole 11/3.
+
+![Trasa z Ziemi do pola 11/3](images/route-earth-belt_pl.png)
+
+| Runda | Początek tury | Przed ruchem | Ruch | Po ruchu | Paliwo |
+|-------|---------------|--------------|------|----------|--------|
+| 1 | powrót na pole Ziemi | +1 od Słońca | na pierścień 3 | – | 1 |
+| 2 | ruch po orbicie o 1 pole | – | na pole 11/2 | – | 1 |
+| 3 | – | – | na pole 11/3 | hamowanie, statek zadokowany | 2 |
+
+Jedna zmiana prędkości na starcie i jedna na końcu: 3 rundy, 2 jednostki paliwa. Gdy Ziemia jest na godzinie 2, ten sam lot w tym samym czasie kosztuje 4, a przy pozostałych położeniach Ziemi trwa dłużej. Korzystne położenie wraca co 6 rund.
+
+#### Z pasa na Ziemię
+
+Statek stoi na polu 11/3, a Ziemia jest w tej rundzie na godzinie 2 – trzy godziny za nim, i go dogania.
+
+![Trasa z pola 11/3 na Ziemię](images/route-belt-earth_pl.png)
+
+| Runda | Początek tury | Przed ruchem | Ruch | Po ruchu | Paliwo |
+|-------|---------------|--------------|------|----------|--------|
+| 1 | – | +1 do Słońca | na pole 11/2 | – | 1 |
+| 2 | – | – | na pierścień 3 | – | 1 |
+| 3 | ruch po orbicie o 1 pole | – | na pierścień 2, godzina 10 – pole Ziemi | hamowanie, statek zadokowany | 2 |
+
+Gdy Ziemia jest gdzie indziej, trzeba czekać w pasie albo dopłacić paliwem. Liczba rund z czekaniem:
+
+| Ziemia przy starcie | Za 2 jednostki | Najszybciej, do 4 jednostek |
+|---------------------|----------------|-----------------------------|
+| godzina 2 | 3 | 3 |
+| godzina 4 | 4 | 4 |
+| godzina 6 | 5 | 4 |
+| godzina 8 | 6 | 5 |
+| godzina 10 | 7 | 6 |
+| godzina 12 | 8 | 3 |
+
+#### W pasie, do sąsiedniego sektora
+
+Z pola 11/3 na pole 9/3. Pas stoi na planszy w miejscu, więc to zwykły ruch wektorowy.
+
+![Trasa z pola 11/3 na pole 9/3](images/route-belt-near_pl.png)
+
+| Runda | Przed ruchem | Ruch | Po ruchu | Paliwo |
+|-------|--------------|------|----------|--------|
+| 1 | +1 wzdłuż pasa, w stronę sektora 10 | na pole 10/5 | – | 1 |
+| 2–4 | – | na pola 10/4, 10/3, 9/5 | – | 1 |
+| 5 | – | na pole 9/3 | hamowanie, statek zadokowany | 2 |
+
+5 rund, 2 jednostki paliwa.
+
+#### Na drugą stronę pasa
+
+Z pola 11/3 na pole 5/3, po drugiej stronie Słońca. Statek schodzi na pierścień Ziemi, który obiega Słońce szybciej, i daje się przenieść.
+
+![Trasa z pola 11/3 na pole 5/3](images/route-belt-far_pl.png)
+
+| Runda | Początek tury | Przed ruchem | Ruch | Po ruchu | Paliwo |
+|-------|---------------|--------------|------|----------|--------|
+| 1 | – | +1 do Słońca | na pole 11/2 | – | 1 |
+| 2 | – | +1 w tę samą stronę, prędkość 2 | na pierścień 2, godzina 11 | – | 2 |
+| 3 | ruch po orbicie o 2 pola, na godzinę 9 | – | na pierścień 2, godzina 7 | – | 2 |
+| 4 | ruch po orbicie o 2 pola, na godzinę 5 | – | na pole 5/2 | – | 2 |
+| 5 | – | hamowanie | na pole 5/3 | hamowanie, statek zadokowany | 4 |
+
+5 rund, 4 jednostki paliwa. Prędkość własna przez całą trasę ma ten sam kierunek na planszy – zakręt robi ruch po orbicie. Bez opuszczania pasa ta sama trasa trwa 14 rund przy 4 jednostkach paliwa, 10 przy 6 i 8 przy 8.
+
 ### Model uproszczony
 
 Gry, które nie chcą śledzić prędkości statków, mogą płacić za każde pole ruchu własnego:

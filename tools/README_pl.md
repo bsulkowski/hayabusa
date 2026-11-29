@@ -43,6 +43,16 @@ Zdjęcia Ziemi, Marsa, Ceres i Westy skrypt bierze z `board/images/` (`earth.jpg
 
 Bez `rsvg-convert` skrypt zapisuje tylko pliki SVG (`--svg-only` robi to samo celowo).
 
+## Przykładowe trasy
+
+`routes.py` rozgrywa runda po rundzie, według zasad planszy, [przykładowe trasy](../docs/board_pl.md#przykładowe-trasy) z opisu planszy i sprawdza, że żadnej zasady nie łamią. Wypisuje je, porównuje z innymi możliwościami (czekanie na okno, szybszy lot za więcej paliwa, lot bez opuszczania pasa) i rysuje rysunki w `docs/images/`. Potrzebuje tego samego co generator planszy:
+
+```
+cd tools
+python routes.py            # sprawdzenie, wydruk i rysunki
+python routes.py --no-draw  # bez rysunków
+```
+
 ## Licencja
 
 Kod w tym folderze jest dostępny na licencji [MIT](LICENSE).
