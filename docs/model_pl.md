@@ -132,6 +132,14 @@ Najtańsza zaplanowana trasa w tempie gry – ze startem i końcem na orbicie, p
 
 Model trafia z dokładnością ok. ±25% w całej planszy: koszt nie zależy od długości trasy ani od miejsca, tylko od rozpędzenia i hamowania – dokładnie tak, jak w modelu.
 
+Na dłuższych trasach przez planszę rozrzut jest większy, w obie strony, i w dużej mierze wynika z kanciastości siatki: siatka heksów faworyzuje niektóre kierunki, więc do jednego pola wystarczy rozpędzenie i hamowanie, a do pola tuż obok potrzeba więcej zmian prędkości. Przykład to lot na drugą stronę pasa, z pola 11/3 (patrz [przykładowe trasy](board_pl.md#przykładowe-trasy)):
+
+| Trasa | Rundy | W grze | Naprawdę |
+|-------|-------|--------|----------|
+| na pole 5/3, przez środek | 5 | 4 | 2,5 |
+| na pole 4/5, tuż obok | 7 | 2 | 4,5 |
+| na pole 5/3, wzdłuż pasa | 14 | 4 | 1,3 |
+
 Prawdziwy statek nie leci jednak po prostej, tylko po łuku. **Linia lotu na planszy to schemat zaplanowanej trasy**: początek, koniec, czas i koszt są prawdziwe, położenie w trakcie lotu – umowne. Ma to znaczenie tylko wtedy, gdy gra pozwala coś robić ze statkiem w locie (na przykład go przechwycić). Zmiana planu w trakcie lotu też jest liczona tymi samymi zasadami – to uczciwe przybliżenie.
 
 ### Dlaczego nie prosta linia dosłownie

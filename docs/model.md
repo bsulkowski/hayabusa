@@ -132,6 +132,14 @@ The cheapest planned route at game pace – starting and ending in orbit, along 
 
 The model is accurate to about ±25% across the whole board: the cost depends neither on the length of the route nor on the location, only on acceleration and braking – exactly as in the model.
 
+On longer routes across the board the spread is larger, both ways, and comes largely from the angularity of the grid: a hex grid favours some directions, so one hex can be reached with one acceleration and one braking, while the hex right next to it needs more velocity changes. An example is a flight to the far side of the belt from hex 11/3 (see [example routes](board.md#example-routes)):
+
+| Route | Rounds | In the game | In reality |
+|-------|--------|-------------|------------|
+| to hex 5/3, across the inner system | 5 | 4 | 2.5 |
+| to hex 4/5, right next to it | 7 | 2 | 4.5 |
+| to hex 5/3, along the belt | 14 | 4 | 1.3 |
+
 A real ship, however, doesn't fly in a straight line but along an arc. **The flight line on the board is a schematic of a planned route**: start, end, time and cost are real; the position during flight is nominal. This matters only if a game lets players do something with a ship in flight (for example intercept it). A change of plan mid-flight is also counted by the same rules – a fair approximation.
 
 ### Why not take the straight line literally

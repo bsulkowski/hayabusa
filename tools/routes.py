@@ -175,6 +175,9 @@ def report(ex):
     for fuel in (4, 6, 8):
         best = cheapest_in_belt(belt, far, 16, fuel)
         print(f"  fuel {fuel}: {best[0] if best else '-'} rounds")
+    near = belt_hex(4, 5)
+    best = cheapest(belt, lambda rd: near, 10, 2)
+    print(f"Belt 11/3 -> belt 4/5, next to 5/3, for fuel 2: {best[0] if best else '-'} rounds")
 
 
 def cheapest_in_belt(start, goal, rounds, max_fuel):

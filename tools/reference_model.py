@@ -44,3 +44,14 @@ cases = [
 ]
 for label, dv, model in cases:
     print(f"{label:36s} {dv / 1e3:5.1f} km/s = {dv / U:4.1f} units  (model: {model})")
+
+# Longer routes across the board: from hex 11/3 to the far side of the belt (example
+# routes in docs/board.md, computed by routes.py). Both hexes are on ring 5; the angle is
+# measured on the board, which turns with the reference orbit.
+print("\nFar side of the belt from hex 11/3 (game cost from routes.py):")
+for label, angle, rounds, game in [("to hex 5/3, across the inner system", 180.0, 5, 4),
+                                   ("to hex 4/5, next to it", 190.9, 7, 2),
+                                   ("to hex 5/3, along the belt", 180.0, 14, 4)]:
+    sweep = math.radians(angle) + mean_motion(A_REF) * rounds * ROUND
+    dv = transfer_dv(2.5, 2.5, sweep, rounds * ROUND)
+    print(f"{label:36s} {rounds:2d} rounds {dv / 1e3:5.1f} km/s = {dv / U:4.1f} units  (game: {game})")
