@@ -147,6 +147,9 @@ def examples():
     ex["earth-belt"] = Route(None, [("NW", None), (None, None), (None, "SE")],
                              earth=12, docked=True, target=belt)
     ex["belt-earth"] = Route(belt, [("SE", None), (None, None), (None, "NW")], earth=2)
+    ex["belt-earth-fast"] = Route(belt, [("SE", None), ("SE", None), ("NW", "NW")], earth=12)
+    ex["belt-earth-meet"] = Route(belt, [("E", None), (None, None), ("SW", None), (None, None), (None, "NW")],
+                                  earth=8)
     ex["belt-near"] = Route(belt, [("SW", None), (None, None), (None, None), (None, None), (None, "NE")],
                             target=belt_hex(9, 3))
     ex["belt-far"] = Route(belt, [("SE", None), ("SE", None), (None, None), (None, None), ("NW", "NW")],
@@ -157,6 +160,8 @@ def examples():
 def report(ex):
     ex["earth-belt"].print("Earth (12 h) -> belt 11/3")
     ex["belt-earth"].print("Belt 11/3 -> Earth (2 h at the start)")
+    ex["belt-earth-fast"].print("Belt 11/3 -> Earth (12 h at the start), fast")
+    ex["belt-earth-meet"].print("Belt 11/3 -> Earth (8 h at the start), meeting it")
     ex["belt-near"].print("Belt 11/3 -> belt 9/3, along the belt")
     ex["belt-far"].print("Belt 11/3 -> belt 5/3, across the inner Solar System")
 

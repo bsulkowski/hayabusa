@@ -141,7 +141,7 @@ Zbiornik frachtowca mieści rzędu 20 jednostek. Linia lotu na planszy to schema
 
 ### Przykładowe trasy
 
-Cztery trasy w modelu referencyjnym, sprawdzone i narysowane [skryptem](../tools/README_pl.md). Na rysunkach linia przerywana to ruch po orbicie, strzałka – ruch własny, czerwone kółko – statek na koniec rundy, a niebieskie – Ziemia w kolejnych rundach. Pola pierścienia 2 wypadają dokładnie na godzinach tarczy zegara, więc położenie Ziemi podaje się jako godzinę. Pola pasa nazywa się jak przy losowaniu: 11/3 to sektor 11, pole 3. Hamowanie to zmiana prędkości o 1 przeciwnie do ruchu.
+Przykładowe trasy w modelu referencyjnym, sprawdzone i narysowane [skryptem](../tools/README_pl.md). Na rysunkach linia przerywana to ruch po orbicie, strzałka – ruch własny, czerwone kółko – statek na koniec rundy, a niebieskie – Ziemia w kolejnych rundach. Pola pierścienia 2 wypadają dokładnie na godzinach tarczy zegara, więc położenie Ziemi podaje się jako godzinę. Pola pasa nazywa się jak przy losowaniu: 11/3 to sektor 11, pole 3. Hamowanie to zmiana prędkości o 1 przeciwnie do ruchu.
 
 #### Z Ziemi do pasa
 
@@ -179,6 +179,32 @@ Gdy Ziemia jest gdzie indziej, trzeba czekać w pasie albo dopłacić paliwem. L
 | godzina 8 | 6 | 5 |
 | godzina 10 | 7 | 6 |
 | godzina 12 | 8 | 3 |
+
+Ziemia właśnie mija statek (godzina 12). Najtaniej trzeba by czekać 5 rund na następne okno – albo dopłacić i dogonić ją od razu:
+
+![Szybki powrót z pola 11/3, gdy Ziemia jest na godzinie 12](images/route-belt-earth-fast_pl.png)
+
+| Runda | Początek tury | Przed ruchem | Ruch | Po ruchu | Paliwo |
+|-------|---------------|--------------|------|----------|--------|
+| 1 | – | +1 do Słońca | na pole 11/2 | – | 1 |
+| 2 | – | +1 do Słońca, prędkość 2 | na pierścień 2, godzina 11 | – | 2 |
+| 3 | ruch po orbicie o 2 pola, na godzinę 9 | hamowanie | na pierścień 2, godzina 8 – pole Ziemi | hamowanie, statek zadokowany | 4 |
+
+3 rundy za 4 jednostki zamiast 8 rund za 2.
+
+Ziemia jest daleko przed statkiem (godzina 8) i musi okrążyć Słońce. Zamiast czekać, statek wychodzi jej naprzeciw – wzdłuż pasa, pod prąd ruchu orbitalnego:
+
+![Powrót z pola 11/3 naprzeciw Ziemi, gdy jest na godzinie 8](images/route-belt-earth-meet_pl.png)
+
+| Runda | Początek tury | Przed ruchem | Ruch | Po ruchu | Paliwo |
+|-------|---------------|--------------|------|----------|--------|
+| 1 | – | +1 wzdłuż pasa, w stronę sektora 12 | na pole 11/5 | – | 1 |
+| 2 | – | – | na pole 12/3 | – | 1 |
+| 3 | – | +1, skręt w stronę Słońca | na pole 12/2 | – | 2 |
+| 4 | – | – | na pierścień 3 | – | 2 |
+| 5 | ruch po orbicie o 1 pole | – | na pierścień 2, godzina 12 – pole Ziemi | hamowanie, statek zadokowany | 3 |
+
+5 rund za 3 jednostki – runda szybciej niż z czekaniem, za jedną jednostkę więcej.
 
 #### W pasie, do sąsiedniego sektora
 

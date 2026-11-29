@@ -141,7 +141,7 @@ A freighter's tank holds around 20 units. The flight line on the board is a sche
 
 ### Example routes
 
-Four routes in the reference model, checked and drawn by [a script](../tools/README.md). In the figures the dashed line is the orbital movement, the arrow the ship's own movement, the red circle the ship at the end of each round and the blue one the Earth in successive rounds. The hexes of ring 2 fall exactly on the hours of a clock face, so the Earth's position is given as an hour. Belt hexes are named as in random placement: 11/3 is sector 11, hex 3. Braking is a velocity change of 1 against the direction of motion.
+Example routes in the reference model, checked and drawn by [a script](../tools/README.md). In the figures the dashed line is the orbital movement, the arrow the ship's own movement, the red circle the ship at the end of each round and the blue one the Earth in successive rounds. The hexes of ring 2 fall exactly on the hours of a clock face, so the Earth's position is given as an hour. Belt hexes are named as in random placement: 11/3 is sector 11, hex 3. Braking is a velocity change of 1 against the direction of motion.
 
 #### From the Earth to the belt
 
@@ -179,6 +179,32 @@ When the Earth is elsewhere, the ship has to wait in the belt or pay more fuel. 
 | 8 o'clock | 6 | 5 |
 | 10 o'clock | 7 | 6 |
 | 12 o'clock | 8 | 3 |
+
+The Earth is just passing the ship (12 o'clock). The cheapest option would be to wait 5 rounds for the next window – or to pay more and catch it at once:
+
+![Fast return from hex 11/3 with the Earth at 12 o'clock](images/route-belt-earth-fast.png)
+
+| Round | Start of the turn | Before moving | Move | After moving | Fuel |
+|-------|-------------------|---------------|------|--------------|------|
+| 1 | – | +1 towards the Sun | to hex 11/2 | – | 1 |
+| 2 | – | +1 towards the Sun, speed 2 | to ring 2, 11 o'clock | – | 2 |
+| 3 | orbital movement by 2 hexes, to 9 o'clock | braking | to ring 2, 8 o'clock – the Earth's hex | braking, the ship is docked | 4 |
+
+3 rounds for 4 units instead of 8 rounds for 2.
+
+The Earth is far ahead of the ship (8 o'clock) and has to go round the Sun. Instead of waiting, the ship goes to meet it – along the belt, against the orbital motion:
+
+![Return from hex 11/3 to meet the Earth at 8 o'clock](images/route-belt-earth-meet.png)
+
+| Round | Start of the turn | Before moving | Move | After moving | Fuel |
+|-------|-------------------|---------------|------|--------------|------|
+| 1 | – | +1 along the belt, towards sector 12 | to hex 11/5 | – | 1 |
+| 2 | – | – | to hex 12/3 | – | 1 |
+| 3 | – | +1, turning towards the Sun | to hex 12/2 | – | 2 |
+| 4 | – | – | to ring 3 | – | 2 |
+| 5 | orbital movement by 1 hex | – | to ring 2, 12 o'clock – the Earth's hex | braking, the ship is docked | 3 |
+
+5 rounds for 3 units – a round sooner than with waiting, for one unit more.
 
 #### Within the belt, to a neighbouring sector
 
