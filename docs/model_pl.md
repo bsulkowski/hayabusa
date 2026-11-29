@@ -226,6 +226,8 @@ Model referencyjny wymaga **napędu fuzyjnego**: przy jednostce 10 km/s inne nap
 
 **Ciąg.** Zmiana prędkości o 2 pola w ciągu rundy to ok. 20 km/s w 87 dni – stałe przyspieszenie ok. 0,27 milli-g. Przy prędkości wylotu ok. 300 km/s wymaga to mocy rzędu 0,7 MW na tonę statku. To odległa przyszłość, ale fizyka pozostaje uczciwa: przyspieszenia są rzędu milli-g, a nie całego g, jak w mniej powściągliwej fantastyce naukowej.
 
+**Wylot.** Silnik wyrzuca materiał pędny – wodę – jako plazmę wodoru i tlenu, z prędkością ok. 300 km/s. W próżni taki strumień jest cienki i ledwo widoczny; świecąca plazma wodoru ma różowawy odcień. Na rysunkach [przykładowych tras](board_pl.md#przykładowe-trasy) wylot to blada różowa smuga, skierowana przeciwnie do zmiany prędkości. Naprawdę silnik pracuje tygodniami, ale w grze zmiana prędkości działa w jednej chwili – przed ruchem albo po nim – i tam wpływa na tor lotu, więc tam jest narysowana.
+
 **Zbiornik.** Zmiana prędkości, jaką da pełny zbiornik, zależy tylko od prędkości wylotu i od stosunku masy statku z paliwem do masy bez paliwa – nie od wielkości statku. Dla frachtowca liczy się przy tym ładunek, bo wchodzi do masy. Przykład: konstrukcja o masie 1, ładunek 1 (albo 2), pełny zbiornik o masie 2, prędkość wylotu ok. 300 km/s:
 
 | Stan frachtowca | Stosunek mas | Δv | Jednostki w grze |
