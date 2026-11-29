@@ -44,6 +44,14 @@ When designing the orbital speeds, the goal was to find whole numbers that best 
 
 The board rotates in the direction of planetary motion at a speed corresponding to that unit "1". After subtracting the board's rotation, the visible speeds are **3 : 1 : 0** – exactly what the movement table shows. In astrodynamics such a rotating frame of reference is called a synodic frame. On the board the Earth moves 60° per round (2 hexes on a 12-hex ring), and Mars 20° (1 hex on an 18-hex ring).
 
+### The Earth on the corners
+
+The Earth moves by 2 hexes on a 12-hex ring, so it visits only half of its hexes. It stands on the corners, not on the hexes in the middle of the sides, because:
+
+- the centre of a corner lies exactly 1 AU from the Sun, the centre of a side about 0.87 AU,
+- a corner has 3 neighbours on the ring of Mars, a side hex 2 – the six corners together neighbour each of the 18 hexes of Mars's orbit, while the side hexes never touch the corners of ring 3,
+- from a corner one neighbour lies straight outwards, so ships can leave and return straight away from and towards the Sun.
+
 ### Reference orbit and time scale
 
 The 4:2:1 proportion is only a starting point – the real ratio of the angular velocities of the Earth and Mars is 1.88, not 2. Even so, the **3:1 proportion on the board can be exact**: it is enough to choose the board's rotation speed so that, after subtracting it, the Earth moves exactly three times faster than Mars.
@@ -132,17 +140,17 @@ The cheapest planned route at game pace – starting and ending in orbit, along 
 
 On such routes, lasting 1–3 rounds, the model is accurate to about ±25% across the whole board: the cost depends neither on the length of the route nor on the location, only on acceleration and braking – exactly as in the model.
 
-On longer routes and on fast flights towards the Sun the spread is larger, both ways, though more often the game charges more. It comes largely from the angularity of the grid: a hex grid favours some directions, so one hex can be reached with one acceleration and one braking, while the hex right next to it needs more velocity changes. The [example routes](board.md#example-routes) of the board description, in units of fuel:
+On longer routes the spread is larger, both ways. It comes largely from the angularity of the grid: a hex grid favours some directions, so one hex can be reached with one acceleration and one braking, while the hex right next to it needs more velocity changes. The [example routes](board.md#example-routes) of the board description, in units of fuel:
 
 | Route | Rounds | In the game | In reality |
 |-------|--------|-------------|------------|
-| from the Earth to hex 11/3 | 3 | 2 | 1.8 |
-| from hex 11/3 to the Earth, Earth at 2 o'clock | 3 | 2 | 1.8 |
-| from hex 11/3 to the Earth, meeting it, Earth at 8 o'clock | 5 | 3 | 3.0 |
-| from hex 11/3 to the Earth, fast, Earth at 12 o'clock | 3 | 4 | 2.1 |
-| from hex 11/3 to hex 5/3, across the inner system | 5 | 4 | 2.5 |
-| from hex 11/3 to hex 4/5, right next to 5/3 | 7 | 2 | 4.5 |
-| from hex 11/3 to hex 5/3, along the belt | 14 | 4 | 1.3 |
+| from the Earth to hex 11/5, Earth at 1 o'clock | 3 | 2 | 1.6 |
+| from hex 11/5 to the Earth, Earth at 3 o'clock | 3 | 2 | 2.4 |
+| from hex 11/5 to the Earth, chasing it, Earth at 1 o'clock | 4 | 3 | 2.1 |
+| from hex 11/5 to the Earth, meeting it, Earth at 9 o'clock | 5 | 3 | 3.7 |
+| from hex 11/5 to hex 5/2, across the inner system | 6 | 2 | 2.6 |
+| from hex 11/5 to hex 5/5, right next to 5/2 | 6 | 4 | 1.9 |
+| from hex 11/5 to hex 5/2, along the belt | 12 | 4 | 2.2 |
 
 This is a compromise between modelling a single flight and flexibility: a route made of straight segments lets the ship change its course or target in any turn. For routes, faithfulness to the situations and decisions of the real world matters more than faithfulness of the numbers – fly now or wait for the window, pay more to be in time, aim where the target will be – and those the game conveys.
 

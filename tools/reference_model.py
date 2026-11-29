@@ -47,16 +47,16 @@ for label, dv, model in cases:
 
 # Example routes of docs/board.md (game cost computed by routes.py). The board turns with
 # the reference orbit; positions are hours on a clock face, measured on the board
-# (ring 5 = 2.5 AU, the Earth 1 AU).
+# (ring 4 = 2 AU, ring 5 = 2.5 AU, the Earth 1 AU; the board's Earth stands on the corners of ring 2).
 print("\nExample routes (game cost from routes.py):")
 for label, a1, a2, start, end, rounds, game in [
-        ("Earth -> belt 11/3", 1.0, 2.5, 12, 11, 3, 2),
-        ("belt 11/3 -> Earth at 2 h", 2.5, 1.0, 11, 10, 3, 2),
-        ("belt 11/3 -> Earth at 8 h, meeting it", 2.5, 1.0, 11, 12, 5, 3),
-        ("belt 11/3 -> Earth at 12 h, fast", 2.5, 1.0, 11, 8, 3, 4),
-        ("belt 11/3 -> 5/3, across the inner system", 2.5, 2.5, 11, 5, 5, 4),
-        ("belt 11/3 -> 4/5, next to 5/3", 2.5, 2.5, 11, 4.637, 7, 2),
-        ("belt 11/3 -> 5/3, along the belt", 2.5, 2.5, 11, 5, 14, 4)]:
+        ("Earth at 1 h -> belt 11/5", 1.0, 2.5, 1, 11.363, 3, 2),
+        ("belt 11/5 -> Earth at 3 h", 2.5, 1.0, 11.363, 11, 3, 2),
+        ("belt 11/5 -> Earth at 1 h, chasing it", 2.5, 1.0, 11.363, 7, 4, 3),
+        ("belt 11/5 -> Earth at 9 h, meeting it", 2.5, 1.0, 11.363, 1, 5, 3),
+        ("belt 11/5 -> 5/2, across the inner system", 2.5, 2.0, 11.363, 5, 6, 2),
+        ("belt 11/5 -> 5/5, next to 5/2", 2.5, 2.5, 11.363, 5.363, 6, 4),
+        ("belt 11/5 -> 5/2, along the belt", 2.5, 2.0, 11.363, 5, 12, 4)]:
     sweep = math.radians((start - end) * 30) + mean_motion(A_REF) * rounds * ROUND
     dv = transfer_dv(a1, a2, sweep, rounds * ROUND)
     print(f"{label:42s} {rounds:2d} rounds {dv / 1e3:5.1f} km/s = {dv / U:4.1f} units  (game: {game})")

@@ -44,6 +44,14 @@ Projektując prędkości orbitalne, szukano liczb całkowitych, które najlepiej
 
 Plansza obraca się w kierunku obiegu planet z prędkością odpowiadającą tej jednostce „1”. Po odjęciu obrotu planszy widoczne prędkości wynoszą **3 : 1 : 0** – dokładnie to, co widzimy w tabeli ruchów. Taki obracający się układ odniesienia nazywa się w astrodynamice układem synodycznym. Na planszy Ziemia przesuwa się co rundę o 60° (2 pola na 12-polowym pierścieniu), a Mars o 20° (1 pole na 18-polowym).
 
+### Ziemia na narożnikach
+
+Ziemia przesuwa się o 2 pola na 12-polowym pierścieniu, więc odwiedza tylko połowę jego pól. Stoi na narożnikach, a nie na polach pośrodku boków, bo:
+
+- środek narożnika leży dokładnie 1 j.a. od Słońca, a środek boku ok. 0,87 j.a.,
+- narożnik ma 3 sąsiadów na pierścieniu Marsa, środek boku 2 – sześć narożników razem sąsiaduje z każdym z 18 pól orbity Marsa, a środki boków z narożnikami pierścienia 3 nigdy,
+- z narożnika jeden sąsiad leży dokładnie na zewnątrz, więc można startować i wracać prosto od Słońca i do Słońca.
+
 ### Punkt odniesienia i skala czasu
 
 Proporcja 4:2:1 jest tylko punktem wyjścia – rzeczywisty stosunek prędkości kątowych Ziemi i Marsa to 1,88, a nie 2. Mimo to proporcja **3:1 na planszy może być dokładna**: wystarczy dobrać prędkość obrotu planszy tak, żeby po jej odjęciu Ziemia poruszała się dokładnie trzy razy szybciej niż Mars.
@@ -132,17 +140,17 @@ Najtańsza zaplanowana trasa w tempie gry – ze startem i końcem na orbicie, p
 
 Na takich trasach, trwających 1–3 rundy, model trafia z dokładnością ok. ±25% w całej planszy: koszt nie zależy od długości trasy ani od miejsca, tylko od rozpędzenia i hamowania – dokładnie tak, jak w modelu.
 
-Na dłuższych trasach i przy szybkich lotach w stronę Słońca rozrzut jest większy, w obie strony, choć częściej gra każe płacić więcej. W dużej mierze wynika to z kanciastości siatki: siatka heksów faworyzuje niektóre kierunki, więc do jednego pola wystarczy rozpędzenie i hamowanie, a do pola tuż obok potrzeba więcej zmian prędkości. [Przykładowe trasy](board_pl.md#przykładowe-trasy) z opisu planszy, w jednostkach paliwa:
+Na dłuższych trasach rozrzut jest większy, w obie strony. W dużej mierze wynika to z kanciastości siatki: siatka heksów faworyzuje niektóre kierunki, więc do jednego pola wystarczy rozpędzenie i hamowanie, a do pola tuż obok potrzeba więcej zmian prędkości. [Przykładowe trasy](board_pl.md#przykładowe-trasy) z opisu planszy, w jednostkach paliwa:
 
 | Trasa | Rundy | W grze | Naprawdę |
 |-------|-------|--------|----------|
-| z Ziemi na pole 11/3 | 3 | 2 | 1,8 |
-| z pola 11/3 na Ziemię, Ziemia na godzinie 2 | 3 | 2 | 1,8 |
-| z pola 11/3 na Ziemię, naprzeciw, Ziemia na godzinie 8 | 5 | 3 | 3,0 |
-| z pola 11/3 na Ziemię, szybko, Ziemia na godzinie 12 | 3 | 4 | 2,1 |
-| z pola 11/3 na pole 5/3, przez środek | 5 | 4 | 2,5 |
-| z pola 11/3 na pole 4/5, tuż obok 5/3 | 7 | 2 | 4,5 |
-| z pola 11/3 na pole 5/3, wzdłuż pasa | 14 | 4 | 1,3 |
+| z Ziemi na pole 11/5, Ziemia na godzinie 1 | 3 | 2 | 1,6 |
+| z pola 11/5 na Ziemię, Ziemia na godzinie 3 | 3 | 2 | 2,4 |
+| z pola 11/5 na Ziemię, pogoń, Ziemia na godzinie 1 | 4 | 3 | 2,1 |
+| z pola 11/5 na Ziemię, naprzeciw, Ziemia na godzinie 9 | 5 | 3 | 3,7 |
+| z pola 11/5 na pole 5/2, przez środek | 6 | 2 | 2,6 |
+| z pola 11/5 na pole 5/5, tuż obok 5/2 | 6 | 4 | 1,9 |
+| z pola 11/5 na pole 5/2, wzdłuż pasa | 12 | 4 | 2,2 |
 
 To kompromis między modelowaniem pojedynczego lotu a elastycznością: trasa złożona z prostych odcinków pozwala w każdej turze zmienić kurs albo cel. Przy trasach ważniejsza od wierności liczb jest wierność sytuacji i decyzji z prawdziwego świata – lecieć teraz czy czekać na okno, dopłacić, żeby zdążyć, celować tam, gdzie cel będzie – i te gra oddaje.
 

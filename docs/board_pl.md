@@ -68,6 +68,8 @@ Jedna runda gry odpowiada ok. 87 dniom (nieco mniej niż ćwierć roku). Co rund
 
 Ruch kątowy jest różny dla każdej orbity, bo pierścienie mają różny obwód. Ziemia przesuwa się o 2 pola na 12-polowym pierścieniu, co odpowiada 60° – czyli ⅙ pełnego obiegu na rundę. Mars przesuwa się o 1 pole na 18-polowym pierścieniu, czyli o zaledwie 20°.
 
+Ziemia stoi zawsze na narożniku pierścienia 2 – na jednym z 6 pól, które mają po 3 sąsiadów na pierścieniu 3 – i co rundę przechodzi na kolejny narożnik. Mars odwiedza wszystkie pola swojego pierścienia.
+
 Ruch odbywa się w tym samym kierunku dla wszystkich (zgodnie z rzeczywistym kierunkiem obiegu wokół Słońca). Merkury i Wenus nie są śledzone jako aktywne lokacje w grze.
 
 ### Dryf (opcjonalnie)
@@ -141,100 +143,102 @@ Zbiornik frachtowca mieści rzędu 20 jednostek. Linia lotu na planszy to schema
 
 ### Przykładowe trasy
 
-Przykładowe trasy w modelu referencyjnym, sprawdzone i narysowane [skryptem](../tools/README_pl.md). Na rysunkach linia przerywana to ruch po orbicie, strzałka – ruch własny, czerwone kółko – statek na koniec rundy, a niebieskie – Ziemia w kolejnych rundach. Pola pierścienia 2 wypadają dokładnie na godzinach tarczy zegara, więc położenie Ziemi podaje się jako godzinę. Pola pasa nazywa się jak przy losowaniu: 11/3 to sektor 11, pole 3. Hamowanie to zmiana prędkości o 1 przeciwnie do ruchu.
+Przykładowe trasy w modelu referencyjnym, sprawdzone i narysowane [skryptem](../tools/README_pl.md). Na rysunkach linia przerywana to ruch po orbicie, strzałka – ruch własny, czerwone kółko – statek na koniec rundy, a niebieskie – Ziemia w kolejnych rundach. Narożniki pierścienia 2 wypadają na nieparzystych godzinach tarczy zegara, więc położenie Ziemi podaje się jako godzinę. Pola pasa nazywa się jak przy losowaniu: 11/5 to sektor 11, pole 5. Hamowanie to zmiana prędkości o 1 przeciwnie do ruchu.
 
 #### Z Ziemi do pasa
 
-Statek stoi na polu stacji Ziemi, a Ziemia jest w tej rundzie na godzinie 12. Cel: pole 11/3.
+Statek stoi na polu stacji Ziemi, a Ziemia jest w tej rundzie na godzinie 1. Cel: pole 11/5.
 
-![Trasa z Ziemi do pola 11/3](images/route-earth-belt_pl.png)
+![Trasa z Ziemi do pola 11/5](images/route-earth-belt_pl.png)
 
 | Runda | Początek tury | Przed ruchem | Ruch | Po ruchu | Paliwo |
 |-------|---------------|--------------|------|----------|--------|
 | 1 | powrót na pole Ziemi | +1 od Słońca | na pierścień 3 | – | 1 |
-| 2 | ruch po orbicie o 1 pole | – | na pole 11/2 | – | 1 |
-| 3 | – | – | na pole 11/3 | hamowanie, statek zadokowany | 2 |
+| 2 | ruch po orbicie o 1 pole | – | na pole 12/1 | – | 1 |
+| 3 | – | – | na pole 11/5 | hamowanie, statek zadokowany | 2 |
 
-Jedna zmiana prędkości na starcie i jedna na końcu: 3 rundy, 2 jednostki paliwa. Gdy Ziemia jest na godzinie 2, ten sam lot w tym samym czasie kosztuje 4, a przy pozostałych położeniach Ziemi trwa dłużej. Korzystne położenie wraca co 6 rund.
+Jedna zmiana prędkości na starcie i jedna na końcu: 3 rundy, 2 jednostki paliwa. Gdy Ziemia jest na godzinie 11, ten sam lot w tym samym czasie kosztuje 3, na godzinie 3 – 4, a przy pozostałych położeniach Ziemi trwa dłużej. Korzystne położenie wraca co 6 rund.
 
 #### Z pasa na Ziemię
 
-Statek stoi na polu 11/3, a Ziemia jest w tej rundzie na godzinie 2 – trzy godziny za nim, i go dogania.
+Statek stoi na polu 11/5, a Ziemia jest w tej rundzie na godzinie 3 – za statkiem, i go dogania.
 
-![Trasa z pola 11/3 na Ziemię](images/route-belt-earth_pl.png)
+![Trasa z pola 11/5 na Ziemię](images/route-belt-earth_pl.png)
 
 | Runda | Początek tury | Przed ruchem | Ruch | Po ruchu | Paliwo |
 |-------|---------------|--------------|------|----------|--------|
-| 1 | – | +1 do Słońca | na pole 11/2 | – | 1 |
+| 1 | – | +1 do Słońca | na pole 12/1 | – | 1 |
 | 2 | – | – | na pierścień 3 | – | 1 |
-| 3 | ruch po orbicie o 1 pole | – | na pierścień 2, godzina 10 – pole Ziemi | hamowanie, statek zadokowany | 2 |
+| 3 | ruch po orbicie o 1 pole | – | na pierścień 2, godzina 11 – pole Ziemi | hamowanie, statek zadokowany | 2 |
 
 Gdy Ziemia jest gdzie indziej, trzeba czekać w pasie albo dopłacić paliwem. Liczba rund z czekaniem:
 
 | Ziemia przy starcie | Za 2 jednostki | Najszybciej, do 4 jednostek |
 |---------------------|----------------|-----------------------------|
-| godzina 2 | 3 | 3 |
-| godzina 4 | 4 | 4 |
-| godzina 6 | 5 | 4 |
-| godzina 8 | 6 | 5 |
-| godzina 10 | 7 | 6 |
-| godzina 12 | 8 | 3 |
+| godzina 3 | 3 | 3 |
+| godzina 5 | 4 | 4 |
+| godzina 7 | 5 | 4 |
+| godzina 9 | 6 | 5 |
+| godzina 11 | 7 | 6 |
+| godzina 1 | 8 | 3 |
 
-Ziemia właśnie mija statek (godzina 12). Najtaniej trzeba by czekać 5 rund na następne okno – albo dopłacić i dogonić ją od razu:
+Ziemia właśnie mija statek (godzina 1). Najtaniej trzeba by czekać 5 rund na następne okno – albo dopłacić i ją gonić:
 
-![Szybki powrót z pola 11/3, gdy Ziemia jest na godzinie 12](images/route-belt-earth-fast_pl.png)
+![Pogoń za Ziemią z pola 11/5, gdy Ziemia jest na godzinie 1](images/route-belt-earth-fast_pl.png)
 
 | Runda | Początek tury | Przed ruchem | Ruch | Po ruchu | Paliwo |
 |-------|---------------|--------------|------|----------|--------|
 | 1 | – | +1 do Słońca | na pole 11/2 | – | 1 |
-| 2 | – | +1 do Słońca, prędkość 2 | na pierścień 2, godzina 11 | – | 2 |
-| 3 | ruch po orbicie o 2 pola, na godzinę 9 | hamowanie | na pierścień 2, godzina 8 – pole Ziemi | hamowanie, statek zadokowany | 4 |
+| 2 | – | +1, skręt | na pierścień 3 | – | 2 |
+| 3 | ruch po orbicie o 1 pole | – | na pierścień 2, godzina 10 | – | 2 |
+| 4 | ruch po orbicie o 2 pola, na godzinę 8 | – | na pierścień 2, godzina 7 – pole Ziemi | hamowanie, statek zadokowany | 3 |
 
-3 rundy za 4 jednostki zamiast 8 rund za 2.
+4 rundy za 3 jednostki zamiast 8 rund za 2 (za 4 jednostki – 3 rundy).
 
-Ziemia jest daleko przed statkiem (godzina 8) i musi okrążyć Słońce. Zamiast czekać, statek wychodzi jej naprzeciw – wzdłuż pasa, pod prąd ruchu orbitalnego:
+Ziemia jest daleko przed statkiem (godzina 9) i musi okrążyć Słońce. Zamiast czekać, statek wychodzi jej naprzeciw – wzdłuż pasa, pod prąd ruchu orbitalnego:
 
-![Powrót z pola 11/3 naprzeciw Ziemi, gdy jest na godzinie 8](images/route-belt-earth-meet_pl.png)
+![Powrót z pola 11/5 naprzeciw Ziemi, gdy jest na godzinie 9](images/route-belt-earth-meet_pl.png)
 
 | Runda | Początek tury | Przed ruchem | Ruch | Po ruchu | Paliwo |
 |-------|---------------|--------------|------|----------|--------|
-| 1 | – | +1 wzdłuż pasa, w stronę sektora 12 | na pole 11/5 | – | 1 |
-| 2 | – | – | na pole 12/3 | – | 1 |
-| 3 | – | +1, skręt w stronę Słońca | na pole 12/2 | – | 2 |
+| 1 | – | +1 wzdłuż pasa, w stronę sektora 12 | na pole 12/3 | – | 1 |
+| 2 | – | – | na pole 12/4 | – | 1 |
+| 3 | – | +1, skręt w stronę Słońca | na pole 1/1 | – | 2 |
 | 4 | – | – | na pierścień 3 | – | 2 |
-| 5 | ruch po orbicie o 1 pole | – | na pierścień 2, godzina 12 – pole Ziemi | hamowanie, statek zadokowany | 3 |
+| 5 | ruch po orbicie o 1 pole | – | na pierścień 2, godzina 1 – pole Ziemi | hamowanie, statek zadokowany | 3 |
 
 5 rund za 3 jednostki – runda szybciej niż z czekaniem, za jedną jednostkę więcej.
 
-#### W pasie, do sąsiedniego sektora
+#### W pasie, dwa sektory dalej
 
-Z pola 11/3 na pole 9/3. Pas stoi na planszy w miejscu, więc to zwykły ruch wektorowy.
+Z pola 11/5 na pole 9/2. Pas stoi na planszy w miejscu, więc to zwykły ruch wektorowy.
 
-![Trasa z pola 11/3 na pole 9/3](images/route-belt-near_pl.png)
+![Trasa z pola 11/5 na pole 9/2](images/route-belt-near_pl.png)
 
 | Runda | Przed ruchem | Ruch | Po ruchu | Paliwo |
 |-------|--------------|------|----------|--------|
-| 1 | +1 wzdłuż pasa, w stronę sektora 10 | na pole 10/5 | – | 1 |
-| 2–4 | – | na pola 10/4, 10/3, 9/5 | – | 1 |
-| 5 | – | na pole 9/3 | hamowanie, statek zadokowany | 2 |
+| 1 | +1 w stronę sektora 10 | na pole 11/2 | – | 1 |
+| 2–4 | – | na pola 11/1, 10/2, 10/1 | – | 1 |
+| 5 | – | na pole 9/2 | hamowanie, statek zadokowany | 2 |
 
 5 rund, 2 jednostki paliwa.
 
 #### Na drugą stronę pasa
 
-Z pola 11/3 na pole 5/3, po drugiej stronie Słońca. Statek schodzi na pierścień Ziemi, który obiega Słońce szybciej, i daje się przenieść.
+Z pola 11/5 na pole 5/2, po drugiej stronie Słońca. Statek spada w stronę Słońca, a pierścienie Marsa i Ziemi, które obiegają Słońce szybciej, przenoszą go na drugą stronę.
 
-![Trasa z pola 11/3 na pole 5/3](images/route-belt-far_pl.png)
+![Trasa z pola 11/5 na pole 5/2](images/route-belt-far_pl.png)
 
 | Runda | Początek tury | Przed ruchem | Ruch | Po ruchu | Paliwo |
 |-------|---------------|--------------|------|----------|--------|
-| 1 | – | +1 do Słońca | na pole 11/2 | – | 1 |
-| 2 | – | +1 w tę samą stronę, prędkość 2 | na pierścień 2, godzina 11 | – | 2 |
-| 3 | ruch po orbicie o 2 pola, na godzinę 9 | – | na pierścień 2, godzina 7 | – | 2 |
-| 4 | ruch po orbicie o 2 pola, na godzinę 5 | – | na pole 5/2 | – | 2 |
-| 5 | – | hamowanie | na pole 5/3 | hamowanie, statek zadokowany | 4 |
+| 1 | – | +1 do Słońca | na pole 12/1 | – | 1 |
+| 2 | – | – | na pierścień 3 | – | 1 |
+| 3 | ruch po orbicie o 1 pole | – | na pierścień 2, godzina 11 | – | 1 |
+| 4 | ruch po orbicie o 2 pola, na godzinę 9 | – | na pierścień 2, godzina 8 | – | 1 |
+| 5 | ruch po orbicie o 2 pola, na godzinę 6 | – | na pierścień 3 | – | 1 |
+| 6 | ruch po orbicie o 1 pole | – | na pole 5/2 | hamowanie, statek zadokowany | 2 |
 
-5 rund, 4 jednostki paliwa. Prędkość własna przez całą trasę ma ten sam kierunek na planszy – zakręt robi ruch po orbicie. Bez opuszczania pasa ta sama trasa trwa 14 rund przy 4 jednostkach paliwa, 10 przy 6 i 8 przy 8.
+6 rund, 2 jednostki paliwa: jedna zmiana prędkości na starcie i jedna na końcu. Prędkość własna przez całą trasę jest ta sama – zakręt robi ruch po orbicie. Bez opuszczania pasa ta sama trasa trwa 12 rund przy 4 jednostkach paliwa, 9 przy 6 i 8 przy 8.
 
 ### Model uproszczony
 

@@ -142,47 +142,51 @@ def cheapest(start, goal_at, rounds, max_fuel, docked_at=None):
 
 # --- the examples (the same in docs/board.md) --------------------------------
 def examples():
-    belt = belt_hex(11, 3)
+    belt = belt_hex(11, 5)
     ex = {}
     ex["earth-belt"] = Route(None, [("NW", None), (None, None), (None, "SE")],
-                             earth=12, docked=True, target=belt)
-    ex["belt-earth"] = Route(belt, [("SE", None), (None, None), (None, "NW")], earth=2)
-    ex["belt-earth-fast"] = Route(belt, [("SE", None), ("SE", None), ("NW", "NW")], earth=12)
+                             earth=1, docked=True, target=belt)
+    ex["belt-earth"] = Route(belt, [("SE", None), (None, None), (None, "NW")], earth=3)
+    ex["belt-earth-fast"] = Route(belt, [("SW", None), ("E", None), (None, None), (None, "NW")], earth=1)
     ex["belt-earth-meet"] = Route(belt, [("E", None), (None, None), ("SW", None), (None, None), (None, "NW")],
-                                  earth=8)
+                                  earth=9)
     ex["belt-near"] = Route(belt, [("SW", None), (None, None), (None, None), (None, None), (None, "NE")],
-                            target=belt_hex(9, 3))
-    ex["belt-far"] = Route(belt, [("SE", None), ("SE", None), (None, None), (None, None), ("NW", "NW")],
-                           target=belt_hex(5, 3))
+                            target=belt_hex(9, 2))
+    ex["belt-far"] = Route(belt, [("SE", None), (None, None), (None, None), (None, None), (None, None),
+                                  (None, "NW")], target=belt_hex(5, 2))
     return ex
 
 
 def report(ex):
-    ex["earth-belt"].print("Earth (12 h) -> belt 11/3")
-    ex["belt-earth"].print("Belt 11/3 -> Earth (2 h at the start)")
-    ex["belt-earth-fast"].print("Belt 11/3 -> Earth (12 h at the start), fast")
-    ex["belt-earth-meet"].print("Belt 11/3 -> Earth (8 h at the start), meeting it")
-    ex["belt-near"].print("Belt 11/3 -> belt 9/3, along the belt")
-    ex["belt-far"].print("Belt 11/3 -> belt 5/3, across the inner Solar System")
+    ex["earth-belt"].print("Earth (1 h) -> belt 11/5")
+    ex["belt-earth"].print("Belt 11/5 -> Earth (3 h at the start)")
+    ex["belt-earth-fast"].print("Belt 11/5 -> Earth (1 h at the start), chasing it")
+    ex["belt-earth-meet"].print("Belt 11/5 -> Earth (9 h at the start), meeting it")
+    ex["belt-near"].print("Belt 11/5 -> belt 9/2, within the belt")
+    ex["belt-far"].print("Belt 11/5 -> belt 5/2, across the inner Solar System")
 
-    belt = belt_hex(11, 3)
-    print("\nReturn from belt 11/3 to the Earth, by Earth's hour at the start (rounds incl. waiting):")
-    for hour in (2, 4, 6, 8, 10, 12):
-        earth = lambda rd, h=hour: earth_hex(h - 2 * (rd - 1))
-        cells = []
-        for fuel in (2, 3, 4):
-            best = cheapest(belt, earth, 10, fuel)
-            cells.append(f"fuel {fuel}: {best[0] if best else '-':>2} rounds")
-        print(f"  Earth {hour:2d} h   " + "   ".join(cells))
+    belt = belt_hex(11, 5)
+    rows = [("Earth -> belt 11/5", lambda h, f: cheapest(None, lambda rd: belt, 10, f,
+                                                          docked_at=lambda rd: earth_hex(h - 2 * (rd - 1)))),
+            ("Belt 11/5 -> Earth", lambda h, f: cheapest(belt, lambda rd: earth_hex(h - 2 * (rd - 1)), 10, f))]
+    for title, best in rows:
+        print(f"\n{title}, by Earth's hour at the start (rounds incl. waiting):")
+        for hour in (1, 3, 5, 7, 9, 11):
+            cells = []
+            for fuel in (2, 3, 4):
+                b = best(hour, fuel)
+                cells.append(f"fuel {fuel}: {b[0] if b else '-':>2} rounds")
+            print(f"  Earth {hour:2d} h   " + "   ".join(cells))
 
-    far = belt_hex(5, 3)
-    print("\nBelt 11/3 -> belt 5/3 without leaving the belt (rings 4-6):")
+    far, beside = belt_hex(5, 2), belt_hex(5, 5)
+    print("\nBelt 11/5 -> belt 5/2 without leaving the belt (rings 4-6):")
     for fuel in (4, 6, 8):
-        best = cheapest_in_belt(belt, far, 16, fuel)
-        print(f"  fuel {fuel}: {best[0] if best else '-'} rounds")
-    near = belt_hex(4, 5)
-    best = cheapest(belt, lambda rd: near, 10, 2)
-    print(f"Belt 11/3 -> belt 4/5, next to 5/3, for fuel 2: {best[0] if best else '-'} rounds")
+        b = cheapest_in_belt(belt, far, 16, fuel)
+        print(f"  fuel {fuel}: {b[0] if b else '-'} rounds")
+    print("Belt 11/5 -> belt 5/5, next to 5/2:")
+    for fuel in (2, 3, 4):
+        b = cheapest(belt, lambda rd: beside, 10, fuel)
+        print(f"  fuel {fuel}: {b[0] if b else '-'} rounds")
 
 
 def cheapest_in_belt(start, goal, rounds, max_fuel):
