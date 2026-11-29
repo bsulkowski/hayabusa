@@ -8,7 +8,7 @@ Ring 1 is closed, speed is at most 2, every hex of velocity change costs 1 fuel 
 and a ship docks with velocity 0 on the target hex.
 
 The script checks every route, prints it turn by turn and draws the figures in
-docs/images/ (both languages, light colour version of the board). The same printout
+docs/images/ (both languages, dark colour version of the board). The same printout
 also compares each route with the alternatives: waiting for a window, paying more
 fuel for a faster route, or staying in the belt.
 
@@ -214,8 +214,11 @@ def cheapest_in_belt(start, goal, rounds, max_fuel):
 
 
 # --- figures -----------------------------------------------------------------
-ROUTE, EARTH_MARK = "#d00030", "#0060c0"
-FLAME, FLAME_CORE, FLAME_EDGE = "#ff8000", "#ffe040", "#c04000"
+# On the dark board: the ship green (apart from the orange dice labels), the Earth light blue.
+# The exhaust of the fusion drive is plasma of water (hydrogen and oxygen): in vacuum a
+# thin, faint jet, drawn as a pale pink streak - hydrogen plasma glows pink.
+ROUTE, SHIP_FILL, EARTH_MARK, EARTH_INK = "#40e080", "#000020", "#90c8ff", "#000040"
+PLUME, PLUME_CORE = "#ff70d0", "#ffffff"
 
 
 def xy(h):
@@ -224,7 +227,7 @@ def xy(h):
 
 
 def flame(at, change):
-    """Exhaust of a velocity change: a flame from the ship, against the change."""
+    """Exhaust of a velocity change: a plasma jet from the ship, against the change."""
     dx, dy = centre(change)
     d = math.hypot(dx, dy)
     ux, uy = -dx / d, -dy / d            # exhaust direction
@@ -238,22 +241,22 @@ def flame(at, change):
                 f"{fmt(t[0])},{fmt(t[1])} "
                 f"Q{fmt(x + ux * length * 0.55 - nx * width * 1.1)},{fmt(y + uy * length * 0.55 - ny * width * 1.1)} "
                 f"{fmt(x - nx * width)},{fmt(y - ny * width)} Z")
-    return (f'<path d="{shape(9.5, 2.2)}" fill="{FLAME}" stroke="{FLAME_EDGE}" stroke-width="0.3"/>'
-            f'<path d="{shape(6.2, 1.1)}" fill="{FLAME_CORE}"/>')
+    return (f'<path d="{shape(11, 1.5)}" fill="{PLUME}" fill-opacity="0.6"/>'
+            f'<path d="{shape(7, 0.6)}" fill="{PLUME_CORE}" fill-opacity="0.85"/>')
 
 
 def figure(route, lang):
-    """Route on the light board: dashed - carried along by the ring, arrow - own move,
-    flame - a velocity change (the exhaust points against it), numbered circle - the ship
+    """Route on the dark board: dashed - carried along by the ring, arrow - own move,
+    streak - the exhaust of a velocity change (against it), numbered circle - the ship
     at the end of each round, blue - the Earth in each round."""
     pts, el = [], []
     marker = (f'<marker id="arrow" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="3.5" markerHeight="3.5" '
               f'orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="{ROUTE}"/></marker>')
 
     def label(x, y, n, fill, ink, r=2.8):
-        return (f'<circle cx="{fmt(x)}" cy="{fmt(y)}" r="{r}" fill="{fill}" stroke="{ROUTE if fill == "#ffffff" else fill}" '
-                f'stroke-width="0.6"/><text x="{fmt(x)}" y="{fmt(y)}" font-family="{EXO}" font-size="3.6" '
-                f'font-weight="bold" fill="{ink}" text-anchor="middle" dominant-baseline="central">{n}</text>')
+        return (f'<circle cx="{fmt(x)}" cy="{fmt(y)}" r="{r}" fill="{fill}" stroke="{ROUTE if fill == SHIP_FILL else fill}" '
+                f'stroke-width="0.6"/><text x="{fmt(x)}" y="{fmt(y + 1.3)}" font-family="{EXO}" font-size="3.6" '
+                f'font-weight="bold" fill="{ink}" text-anchor="middle">{n}</text>')
 
     first = xy(route.log[0][0])
     el.append(f'<circle cx="{fmt(first[0])}" cy="{fmt(first[1])}" r="1.6" fill="{ROUTE}"/>')
@@ -279,14 +282,14 @@ def figure(route, lang):
         for i, h in enumerate(route.earth[:1] if route.docked else route.earth, 1):
             e = xy(h)
             pts.append(e)
-            el.append(label(e[0] - 4.2, e[1] + 4.6, i, EARTH_MARK, "#ffffff", 2.4))
+            el.append(label(e[0] - 4.2, e[1] + 4.6, i, EARTH_MARK, EARTH_INK, 2.4))
     for i, (_, _, pos, _, _, _) in enumerate(route.log, 1):
-        el.append(label(*xy(pos), i, "#ffffff", ROUTE))
+        el.append(label(*xy(pos), i, SHIP_FILL, ROUTE))
     xs, ys = [p[0] for p in pts], [p[1] for p in pts]
     pad = 16
     x0, y0, x1, y1 = min(xs) - pad, min(ys) - pad, max(xs) + pad, max(ys) + pad
     w, h = x1 - x0, y1 - y0
-    body = f'<g transform="translate({fmt(-x0)},{fmt(-y0)})">{board_art(lang, "light")}{"".join(el)}</g>'
+    body = f'<g transform="translate({fmt(-x0)},{fmt(-y0)})">{board_art(lang, "dark")}{"".join(el)}</g>'
     return svg_doc(w, h, body, marker), w
 
 
