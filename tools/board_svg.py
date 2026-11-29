@@ -163,7 +163,7 @@ def die(cx, cy, r, faces, number, colour, ink):
             out.append(poly([front[k], pt(r, 72 * k), pt(r, 72 * k + 36), pt(r, 72 * k + 72), front[(k + 1) % 5]],
                             shade(colour, 0.72 if k in (1, 2) else 0.86)))
         out.append(poly(front, colour))
-        size, dy = rf * 0.95, rf * 0.08
+        size, dy = rf * 0.95, rf * 0.2
     else:
         front = [pt(r, 120 * k) for k in range(3)]
         for k in range(3):                         # the three faces around the front one
@@ -384,7 +384,7 @@ def board_art(lang, theme, fmt_name="a2"):
     lx, ly = at(-117, -27)
     el.append(f'<polygon points="{hex_points(lx, ly, 10)}" fill="{th["belt"][0]}" '
               f'stroke="{th["line"][0]}" stroke-opacity="{th["line"][1]}" stroke-width="0.5"/>')
-    el.append(die(lx, ly - 1.8, 4.3, 12, "12", th["accent"], th["die_ink"]))    # where the sector number is
+    el.append(die(lx, ly - 2.4, 4.3, 12, "12", th["accent"], th["die_ink"]))    # where the sector number is
     el.append(die(lx, ly + 5.7, 2.7, 8, "8", th["accent"], th["die_ink"]))      # where the hex number is
     ax, hx = lx + R3 * 10 / 2 + 1.5, lx + R3 * 10 / 2 + 8.5      # arrow towards the board
     el.append(f'<path d="M{fmt(ax)},{fmt(ly)} H{fmt(hx)} M{fmt(hx - 2.6)},{fmt(ly - 2.4)} L{fmt(hx)},{fmt(ly)} '
