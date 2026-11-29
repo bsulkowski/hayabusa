@@ -7,7 +7,7 @@ velocity by at most 1 hex, moves by its velocity and changes it again by at most
 Ring 1 is closed, speed is at most 2, every hex of velocity change costs 1 fuel unit,
 and a ship docks with velocity 0 on the target hex.
 
-The script checks every route, prints it turn by turn and draws the figures in
+The script checks every route (the same as in docs/routes.md), prints it turn by turn and draws the figures in
 docs/images/ (both languages, dark colour version of the board). The same printout
 also compares each route with the alternatives: waiting for a window, paying more
 fuel for a faster route, or staying in the belt.
@@ -140,12 +140,14 @@ def cheapest(start, goal_at, rounds, max_fuel, docked_at=None):
     return None
 
 
-# --- the examples (the same in docs/board.md) --------------------------------
+# --- the examples (the same in docs/routes.md) -------------------------------
 def examples():
     belt = belt_hex(11, 5)
     ex = {}
     ex["earth-belt"] = Route(None, [("NW", None), (None, None), (None, "SE")],
                              earth=1, docked=True, target=belt)
+    ex["earth-belt-fast"] = Route(None, [("NW", None), ("NW", None), ("SE", "SE")],
+                                  earth=1, docked=True, target=belt_hex(11, 6))
     ex["belt-earth"] = Route(belt, [("SE", None), (None, None), (None, "NW")], earth=3)
     ex["belt-earth-fast"] = Route(belt, [("SW", None), ("E", None), (None, None), (None, "NW")], earth=1)
     ex["belt-earth-meet"] = Route(belt, [("E", None), (None, None), ("SW", None), (None, None), (None, "NW")],
@@ -154,15 +156,19 @@ def examples():
                             target=belt_hex(9, 2))
     ex["belt-far"] = Route(belt, [("SE", None), (None, None), (None, None), (None, None), (None, None),
                                   (None, "NW")], target=belt_hex(5, 2))
+    ex["belt-near-fast"] = Route(belt, [("SW", None), ("SW", None), (None, None), ("NE", "NE")],
+                                 target=belt_hex(8, 5))
     return ex
 
 
 def report(ex):
     ex["earth-belt"].print("Earth (1 h) -> belt 11/5")
+    ex["earth-belt-fast"].print("Earth (1 h) -> belt 11/6 at speed 2")
     ex["belt-earth"].print("Belt 11/5 -> Earth (3 h at the start)")
     ex["belt-earth-fast"].print("Belt 11/5 -> Earth (1 h at the start), chasing it")
     ex["belt-earth-meet"].print("Belt 11/5 -> Earth (9 h at the start), meeting it")
     ex["belt-near"].print("Belt 11/5 -> belt 9/2, within the belt")
+    ex["belt-near-fast"].print("Belt 11/5 -> belt 8/5 at speed 2")
     ex["belt-far"].print("Belt 11/5 -> belt 5/2, across the inner Solar System")
 
     belt = belt_hex(11, 5)
@@ -306,7 +312,7 @@ def draw(ex):
             with open(src, "w", encoding="utf-8") as f:
                 f.write(svg)
             png = os.path.join(OUT, f"route-{key}{'_pl' if lang == 'pl' else ''}.png")
-            subprocess.run([rsvg, "-w", str(round(w * 8)), "-o", png, src], check=True)
+            subprocess.run([rsvg, "-w", str(round(w * 4)), "-o", png, src], check=True)
             os.remove(src)
             print(png)
 

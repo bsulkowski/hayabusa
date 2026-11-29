@@ -140,7 +140,7 @@ The cheapest planned route at game pace – starting and ending in orbit, along 
 
 On such routes, lasting 1–3 rounds, the model is accurate to about ±25% across the whole board: the cost depends neither on the length of the route nor on the location, only on acceleration and braking – exactly as in the model.
 
-On longer routes the spread is larger, both ways. It comes largely from the angularity of the grid: a hex grid favours some directions, so one hex can be reached with one acceleration and one braking, while the hex right next to it needs more velocity changes. The [example routes](board.md#example-routes) of the board description, in units of fuel:
+On longer routes the spread is larger, both ways. It comes largely from the angularity of the grid: a hex grid favours some directions, so one hex can be reached with one acceleration and one braking, while the hex right next to it needs more velocity changes. The [example routes](routes.md), in units of fuel:
 
 | Route | Rounds | In the game | In reality |
 |-------|--------|-------------|------------|
@@ -226,7 +226,7 @@ The reference model requires a **fusion drive**: with a unit of 10 km/s, other d
 
 **Thrust.** A velocity change of 2 hexes within a round is about 20 km/s in 87 days – a constant acceleration of about 0.27 milli-g. With an exhaust velocity of about 300 km/s this requires a power of the order of 0.7 MW per tonne of ship. That is the distant future, but the physics stays honest: accelerations are of the order of milli-g, not a full g as in less restrained science fiction.
 
-**Exhaust.** The engine throws out its propellant – water – as a plasma of hydrogen and oxygen, at about 300 km/s. In vacuum such a jet is thin and barely visible; glowing hydrogen plasma has a pinkish tint. In the figures of the [example routes](board.md#example-routes) the exhaust is a pale pink streak, pointing against the velocity change. In reality the engine works for weeks, but in the game a velocity change acts at a single moment – before the move or after it – and that is where it affects the flight path, so that is where it is drawn.
+**Exhaust.** The engine throws out its propellant – water – as a plasma of hydrogen and oxygen, at about 300 km/s. In vacuum such a jet is thin and barely visible; glowing hydrogen plasma has a pinkish tint. In the figures of the [example routes](routes.md) the exhaust is a pale pink streak, pointing against the velocity change. In reality the engine works for weeks, but in the game a velocity change acts at a single moment – before the move or after it – and that is where it affects the flight path, so that is where it is drawn.
 
 **Tank.** The velocity change a full tank provides depends only on the exhaust velocity and on the ratio of the ship's mass with propellant to its mass without – not on the size of the ship. For a freighter the cargo counts too, since it is part of the mass. Example: structure of mass 1, cargo 1 (or 2), full tank of mass 2, exhaust velocity about 300 km/s:
 

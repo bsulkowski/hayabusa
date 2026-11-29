@@ -140,7 +140,7 @@ Najtańsza zaplanowana trasa w tempie gry – ze startem i końcem na orbicie, p
 
 Na takich trasach, trwających 1–3 rundy, model trafia z dokładnością ok. ±25% w całej planszy: koszt nie zależy od długości trasy ani od miejsca, tylko od rozpędzenia i hamowania – dokładnie tak, jak w modelu.
 
-Na dłuższych trasach rozrzut jest większy, w obie strony. W dużej mierze wynika to z kanciastości siatki: siatka heksów faworyzuje niektóre kierunki, więc do jednego pola wystarczy rozpędzenie i hamowanie, a do pola tuż obok potrzeba więcej zmian prędkości. [Przykładowe trasy](board_pl.md#przykładowe-trasy) z opisu planszy, w jednostkach paliwa:
+Na dłuższych trasach rozrzut jest większy, w obie strony. W dużej mierze wynika to z kanciastości siatki: siatka heksów faworyzuje niektóre kierunki, więc do jednego pola wystarczy rozpędzenie i hamowanie, a do pola tuż obok potrzeba więcej zmian prędkości. [Przykładowe trasy](routes_pl.md), w jednostkach paliwa:
 
 | Trasa | Rundy | W grze | Naprawdę |
 |-------|-------|--------|----------|
@@ -226,7 +226,7 @@ Model referencyjny wymaga **napędu fuzyjnego**: przy jednostce 10 km/s inne nap
 
 **Ciąg.** Zmiana prędkości o 2 pola w ciągu rundy to ok. 20 km/s w 87 dni – stałe przyspieszenie ok. 0,27 milli-g. Przy prędkości wylotu ok. 300 km/s wymaga to mocy rzędu 0,7 MW na tonę statku. To odległa przyszłość, ale fizyka pozostaje uczciwa: przyspieszenia są rzędu milli-g, a nie całego g, jak w mniej powściągliwej fantastyce naukowej.
 
-**Wylot.** Silnik wyrzuca materiał pędny – wodę – jako plazmę wodoru i tlenu, z prędkością ok. 300 km/s. W próżni taki strumień jest cienki i ledwo widoczny; świecąca plazma wodoru ma różowawy odcień. Na rysunkach [przykładowych tras](board_pl.md#przykładowe-trasy) wylot to blada różowa smuga, skierowana przeciwnie do zmiany prędkości. Naprawdę silnik pracuje tygodniami, ale w grze zmiana prędkości działa w jednej chwili – przed ruchem albo po nim – i tam wpływa na tor lotu, więc tam jest narysowana.
+**Wylot.** Silnik wyrzuca materiał pędny – wodę – jako plazmę wodoru i tlenu, z prędkością ok. 300 km/s. W próżni taki strumień jest cienki i ledwo widoczny; świecąca plazma wodoru ma różowawy odcień. Na rysunkach [przykładowych tras](routes_pl.md) wylot to blada różowa smuga, skierowana przeciwnie do zmiany prędkości. Naprawdę silnik pracuje tygodniami, ale w grze zmiana prędkości działa w jednej chwili – przed ruchem albo po nim – i tam wpływa na tor lotu, więc tam jest narysowana.
 
 **Zbiornik.** Zmiana prędkości, jaką da pełny zbiornik, zależy tylko od prędkości wylotu i od stosunku masy statku z paliwem do masy bez paliwa – nie od wielkości statku. Dla frachtowca liczy się przy tym ładunek, bo wchodzi do masy. Przykład: konstrukcja o masie 1, ładunek 1 (albo 2), pełny zbiornik o masie 2, prędkość wylotu ok. 300 km/s:
 

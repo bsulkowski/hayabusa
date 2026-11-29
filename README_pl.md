@@ -26,6 +26,7 @@ Wszystkie pliki w `board/` tworzy [`tools/board_svg.py`](tools/README_pl.md#gene
 ## Dokumentacja
 
 - [Jak działa plansza](docs/board_pl.md) – dla graczy i projektantów gier, którzy chcą wykorzystać gotową planszę
+- [Przykładowe trasy](docs/routes_pl.md) – loty w modelu referencyjnym, runda po rundzie
 - [Model i decyzje projektowe](docs/model_pl.md) – jak plansza ma się do rzeczywistego Układu Słonecznego
 - [Pomysły na gry](docs/ideas_pl.md) – motywy i elementy wynikające z fizyki planszy
 - [Filozofia projektu](docs/design_pl.md) – zasady, według których plansza jest projektowana

@@ -45,7 +45,7 @@ Without `rsvg-convert` the script writes the SVG files only (`--svg-only` does t
 
 ## Example routes
 
-`routes.py` plays the [example routes](../docs/board.md#example-routes) of the board description round by round, by the rules of the board, and checks that none of them breaks a rule. It prints them, compares them with the alternatives (waiting for a window, a faster flight for more fuel, a flight without leaving the belt) and draws the figures in `docs/images/`. It needs the same as the board generator:
+`routes.py` plays the [example routes](../docs/routes.md) round by round, by the rules of the board, and checks that none of them breaks a rule. It prints them, compares them with the alternatives (waiting for a window, a faster flight for more fuel, a flight without leaving the belt) and draws the figures in `docs/images/`. It needs the same as the board generator:
 
 ```
 cd tools
